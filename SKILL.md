@@ -1,28 +1,53 @@
 ---
 name: listing-agent-start
-description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动上架。仅用于用户明确要求接入该项目时。查商品、审批、扣费和上架不要调用此安装技能。
+description: 仅在员工已安装并打开 Orca、明确要求在本机安装或重新接手 AI 自动上架时使用。禁止代为审批、登录、付费或上架。
 ---
 
-# 安装 AI 自动上架 · v15
+# AI 自动上架 · Orca 安装指引 · v16
 
-先确认用户明确要求安装或更新。在操作前，先说明将验证 GitHub 身份、按需安装官方工具并读取公司私库。GitHub 用本人账号，其他服务由公司提供。只指导本人在官网登录，不索要密码、验证码、访问令牌或审批口令。全程不要切换其他项目的账号，不覆盖已有同名目录。
+## 给 Orca 助手的操作说明
 
-## 怎样执行
-
-- 仅适用于 Windows 10/11 x64 和有本机执行权限的助手。无本机权限时说明使用[新电脑安装指令](https://github.com/NDZDY106/listing-agent-start#第一次安装指令)，别声称已安装。
-- 从 GitHub 的 `NDZDY106/listing-agent-start` 获取本页原文。只在用户明确选择安装时运行下方唯一的 PowerShell 安装指令。用本机 Windows PowerShell 5.1 或更新版本，一次执行整段 UTF-8 指令。不要让员工手工粘贴脚本。首次浏览器登录须由本人完成。若对话不能实时显示输出，提前告诉用户本机将复制两行入组申请，收到邀请后到 [GitHub 通知](https://github.com/notifications) 或邀请邮件点 Accept invitation。
-- 安装指令读取本人可访问的发布者仓库名，在本机匹配公司项目，只访问匹配到的私库首页。不得展示其他仓库或上传本机资料。
-- 显示「申请已复制」时立刻通知员工把剪贴板内容通过公司私聊发给负责人。等待期间保留原进程，不重复启动。员工接受 GitHub 邀请后自动复查。超时或掉线后重新读最新版说明再继续。
-- 核对失败时停止并告诉用户具体一步，不能换不明来源下载。不要把命令输出中的账号、路径、业务内容或登录码转发到外部。
-- 本次只授权安装和就绪检查。激活、费用、商品和人员权限由相应本人另行决定。完成后提醒用户在 Orca → Bots 找「自动上架 · 总负责人」，说「接手上架，检查我的电脑」。没有核实读写、程序签名和本机状态前，不要说已就绪。
+1. 先确认用户已在 Windows 10/11 x64 的 Orca 桌面端对话，并授权本机执行。未打开则只提示[安装并打开 Orca](https://orca.dev/download)。安装使用当前 Windows 用户的本机环境，不能在远程沙箱、WSL 或代管电脑上执行。
+2. 由助手执行下方唯一的 PowerShell 指令，保持 UTF-8。先检查电脑、安装接入工具，再按提示登录。不要让用户另开终端或自己复制脚本。不得索取口令、验证码、密码或密钥。GitHub 用本人账号，业务账号由公司提供。
+3. 只检查本人可见的公司项目。已有读写权限时跳过入组。没权限时，提示员工把自动复制的两行申请私发给公司负责人。不要要求员工提前报账号。负责人核对并审批后系统发出邀请，员工本人在 [GitHub 通知](https://github.com/notifications) 或邮件点 Accept invitation。程序复查后继续。等待期间不要重复运行。超过约 15 分钟，邀请接受后使用最新说明重试。
+4. 区分安装校验通过、总负责人可对话、业务待配置。先核实公司程序签名和 GitHub 读写权限，按本机检查结果分别汇报。如返回待办，逐项说明要找谁、点哪里，不能把待办误报为程序损坏或完成。中断则告诉用户哪一步需要处理，禁止覆盖未核实的目录。完成后引导用户打开 Orca → Bots → 自动上架 · 总负责人，说「接手上架，检查我的电脑」。若尚未创建，只按公司安装器给出的名称、关联项目和身份文字，引导在 Bots 点 + 新建这一个。不要借用别的项目或重复建，其他岗位无需单独创建。
+5. 不显示服务商、内部地址、授权名单或任何凭据。用户要查指令时，给出[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)。账号查看和撤销只交已核实的负责人。
 
 ~~~powershell
 & {
  $ErrorActionPreference='Stop'
  $ProgressPreference='SilentlyContinue'
- if(-not [Environment]::Is64BitOperatingSystem -or $env:OS -ne 'Windows_NT'){throw '需要 64 位 Windows 电脑。'}
  if($env:GH_TOKEN -or $env:GITHUB_TOKEN -or ($env:GH_HOST -and $env:GH_HOST -ne 'github.com')){throw '当前终端使用了其他账号配置。请改用本人的普通 Windows 登录环境，不要复制令牌。'}
  [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+function Confirm-ListingWindows {
+ if($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem){throw '本套工具需要 Windows 10 或 11 的 64 位系统和 x64 处理器。请在「设置 → 系统 → 关于」检查系统类型。'}
+ if($PSVersionTable.PSVersion -lt [version]'5.1'){throw '系统脚本环境版本过低，请由公司 IT 检查 Windows PowerShell 5.1。'}
+ try{$build=[int](Get-ItemPropertyValue -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -Name CurrentBuildNumber -ErrorAction Stop)}
+ catch{throw '未能核实 Windows 版本，请联系公司 IT。尚未开始安装。'}
+ if($build -lt 10240){throw '请使用 Windows 10 或 11 的 x64 电脑。Windows 7、8 和 8.1 不适用。'}
+ if(($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') -or ($env:PROCESSOR_ARCHITEW6432 -eq 'ARM64')){Write-Warning '本版使用 x64 工具，在 ARM64 上尚未完成验收。请让公司 IT 核对兼容性。'}
+ foreach($dir in @($env:USERPROFILE,$env:LOCALAPPDATA,[IO.Path]::GetTempPath())){
+   if(!$dir -or !(Test-Path -LiteralPath $dir -PathType Container)){throw '找不到当前用户的文件夹或临时目录，请让公司 IT 检查 Windows 用户配置。'}
+   $probe=Join-Path $dir ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
+   try{$testFile=[IO.File]::Open($probe,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);$testFile.Dispose();[IO.File]::Delete($probe)}
+   catch{throw '当前 Windows 用户不能写入安装目录或临时目录。请让公司 IT 开通本人目录写入权限。'}
+ }
+}
+Confirm-ListingWindows
+function Confirm-ListingOrca {
+ $session=[Diagnostics.Process]::GetCurrentProcess().SessionId
+ $apps=Get-Process -Name 'Orca' -ErrorAction SilentlyContinue
+ foreach($p in $apps){
+   try{
+     if($p.SessionId -ne $session -or !$p.Path){continue}
+     $folder=Split-Path -Parent $p.Path
+     if((Test-Path -LiteralPath (Join-Path $folder 'resources\bin\orca.exe') -PathType Leaf) -and (Test-Path -LiteralPath $p.Path -PathType Leaf)){return}
+   }catch{continue}
+ }
+ throw '先安装并打开 Orca，再在 Orca 本机助手中发送安装指令。官方下载 https://orca.dev/download'
+}
+Confirm-ListingOrca
+ Write-Host '已确认 Orca 正在运行。现在安装接入工具，随后按提示登录 GitHub。'
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
@@ -96,7 +121,7 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
        Write-Host '未能自动复制。请把下面两行复制到公司私聊发给负责人。'
        Write-Host $note
     }
-    Write-Host '收到邀请后用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
+    Write-Host '等负责人同意后，请用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
     try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
     $until=[DateTime]::UtcNow.AddMinutes(15)
     $interrupted=$false
@@ -119,7 +144,7 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
  $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '11fdbc2fc483d2b49a8b284f0f72f77ff0c863649296c43dcbc4dcbf4a48f57f'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '08f75a0425fb1d09cbc708dd08676fe7f5caf854d5ed261db4d6908c762db496'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
@@ -127,5 +152,3 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
  & ([scriptblock]::Create($match[0].Groups[1].Value))
 }
 ~~~
-
-员工需要查用途时，读取[安装首页的技能表](https://github.com/NDZDY106/listing-agent-start#技能表)。安装步骤不自动邀请或批准任何账号。遇到登录问题，可在[初期准备](https://github.com/NDZDY106/listing-agent-start#初期准备)找到官网。
