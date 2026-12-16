@@ -1,45 +1,75 @@
 # AI 自动上架
 
-**Windows 10 / 11 · 64 位　｜　正式版 v13　｜　[查看安装技能](SKILL.md)**
+Windows 10 / 11 x64　·　正式版 **v13**　·　[安装指令](#第一次安装指令)　[操作步骤](#操作步骤)　[技能表](#技能表)
 
-## 第一次安装
+## 初期准备
 
-打开 Orca，新建一个空白对话。**复制下面这一整句发给助手**。其他能读取网页、操作本机的助手也可以用。
+**员工只需准备自己的 GitHub 账号和公司联系人。** 用能联网、允许安装软件的 Windows 电脑。先问清公司把哪些账号分给你。
+
+| 要准备什么 | 去哪里 |
+| --- | --- |
+| 本人 GitHub，能收到邀请邮件 | [注册](https://github.com/signup) · [登录](https://github.com/login) · [查看邀请](https://github.com/notifications) |
+| Orca 桌面版 | [官方下载，选 Windows 10/11 x64](https://orca.dev/download) · 空白电脑可用下方自动安装 |
+| 能操作本机的助手，例如 Codex | [Orca 使用说明](https://orca.dev/docs/agents/codex) · [Codex 官方安装说明](https://developers.openai.com/codex/cli/) · [公司分配的 ChatGPT 账号登录](https://chatgpt.com/auth/login) |
+
+<details>
+<summary><b>公司负责人准备清单和官网入口（员工不用购买或自行申请密钥）</b></summary>
+
+| 用途 | 公司准备 |
+| --- | --- |
+| 入组和审批 | 负责人用本人 [GitHub](https://github.com/login) 邀请员工。主审核人首次设置审批口令，换机用原口令。员工不用设置。 |
+| 知识库 | 公司授权人确认 [Obsidian 账号和 Sync 容量](https://obsidian.md/account)、上架专用库及加密密码。[后台同步](https://obsidian.md/help/sync/headless) · [多人协作说明](https://obsidian.md/help/sync/collaborate)。同一目录只开一种同步。 |
+| 店铺 | 分配 [紫鸟](https://www.ziniao.com/download/) 子账号和 [开放平台权限](https://open.ziniao.com/)，确认会员、额度、店铺全名和站点。[亚马逊卖家后台](https://sellercentral.amazon.com/) 授权，广告任务另核 [广告权限](https://advertising.amazon.com/)。 |
+| 选品和数据 | [LinkFox 接入](https://wiki.linkfox.com/integrations) 的 API Key、[Sorftime](https://www.sorftime.com/zh-CN/mcp/Codex) 的 Account-SK 及可用额度。 |
+| 模型和生成 | 在 `ljh001` 确认各岗位助手、模型和等级。**文案、图片提示词、生图分别选**。按所选渠道准备公司席位、[OpenAI API](https://platform.openai.com/api-keys) 或 [OpenLux](https://doc.openlux.ai/) 等公司批准的服务。 |
+| 图片和业务 | [阿里云 OSS 控制台](https://oss.console.aliyun.com/) 的授权配置和店铺对应的存储桶。备齐产品原件、合规资料、价格库存、签字人和费用上限。 |
+
+GitHub 以外的业务账号和密钥由公司提供。只在官方页面或私密输入框填写。密码、口令和密钥都不要发到聊天。
+
+</details>
+
+## 第一次安装指令
+
+**已经能在 Orca 里用助手** → 新建本机对话，复制下面这一句发给它。
 
 ~~~text
-请帮我安装或接手「AI 自动上架」。读取 https://raw.githubusercontent.com/NDZDY106/listing-agent-start/main/SKILL.md ，按里面的正式步骤在这台电脑执行。需要我登录或接受邀请时，告诉我点哪里。
+请在这台电脑安装或接手「AI 自动上架」。读取 https://raw.githubusercontent.com/NDZDY106/listing-agent-start/main/SKILL.md 并按步骤执行。要我登录或接受邀请时，告诉我点哪里。
 ~~~
 
-1. **员工**　在 GitHub 官网登录你自己的账号。已经有权限，程序会继续下载。
-2. **第一次没权限**　看到「申请已复制」后，粘贴到公司私聊，发给负责人。保留安装窗口。不要发在 GitHub 评论里。
-3. **公司负责人**　在 Orca 找到「自动上架 · 总负责人」，说「加员工」。在确认页粘贴申请，核对账号后点邀请。
-4. **员工**　在 [GitHub 通知](https://github.com/notifications) 打开邀请，点 **Accept invitation（接受邀请）**。程序复查读写权限，继续安装。
-5. **开始工作**　在 Orca 的 Bots（机器人）里打开「自动上架 · 总负责人」，说「接手上架，检查我的电脑」。首次若提示创建，按引导只建这一个机器人。
+<details>
+<summary><b>全新电脑，还没装 Orca 或助手？点这里自动安装</b></summary>
 
-已经安装过，直接找总负责人。换电脑、安装中断或想检查更新，重发上面那句话即可。GitHub 之外的账号和密钥由公司提供，只在相应登录页或私密输入框填写。
+按 Windows 键，搜索并打开 **Windows PowerShell**。点下方代码右上角的复制按钮，粘贴，按回车。保持窗口打开，按提示登录。不用自己下载项目压缩包。
+
+~~~powershell
+& { $ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $d=(New-Object Net.WebClient).DownloadData('https://raw.githubusercontent.com/NDZDY106/listing-agent-start/main/SKILL.md'); if([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($d)).Replace('-','') -ne '6a442ff000378fc893fe92a8fb3f4c50caf65e442fd8a4763e0412d1a584ae48'){throw '说明已更新或下载不完整。请刷新 GitHub 首页，重新复制最新指令。'}; $b=[Text.Encoding]::UTF8.GetString($d) -split '(?m)^~~~'; if($b.Count -ne 3 -or !$b[1].StartsWith("powershell")){throw '未找到唯一的安装指令。请联系公司负责人。'}; & ([ScriptBlock]::Create($b[1].Substring(10).Trim())) }
+~~~
+
+这条指令核对[本页安装技能](SKILL.md)后执行。只选一种装法。出现版本变化提示时，刷新本页重新复制。
+
+</details>
+
+## 操作步骤
+
+1. **登录**　用本人 GitHub 完成浏览器授权。已获读写权限直接到第 3 步。
+2. **入组**　看到「申请已复制」，粘贴到公司私聊发给负责人。负责人在 Orca 对总负责人说「加员工」，核对后邀请。你在 [GitHub 通知](https://github.com/notifications) 或邀请邮件里点 **Accept invitation（接受邀请）**。约 15 分钟内会自动复查，超时后重发安装指令。
+3. **安装**　自动从公司 GitHub 拉取并核对正式版，按需补装工具。按提示登录公司分配的账号。缺权限或密钥找公司负责人。
+4. **开工**　在 Orca → **Bots** 打开 **自动上架 · 总负责人**，发「接手上架，检查我的电脑」。首次如提示建机器人，按引导只建这一个。[Orca 机器人说明](https://orca.dev/docs/bots)
+
+日常只找总负责人。查进度说「同步到哪了」，配置说「配置公司密钥」，审批说「我要审批」。换电脑或安装中断，重新用上面的指令。
 
 ## 技能表
 
-在总负责人对话里发「技能表」查看最新编号。**复制示例发给总负责人**，也可以直接说要做什么。
+在总负责人对话中发「技能表」。先单独发第一列指令，再按示例补充信息。前两项由负责人操作。
 
-| 编号 | 用途 | 可以这样说 |
+| 直接复制 | 做什么 | 接下来可以这样说 |
 | --- | --- | --- |
-| `ljh001` | 切换助手、模型、等级和 API 中转 | ljh001 只改文案模型，先让我看改动 |
-| `ljh002` | 当前授权账号 | ljh002 查看当前授权账号 |
-| `ljh003` | 店铺绩效健康快报 | ljh003 看店铺绩效，列出需要处理的事 |
-| `ljh004` | 商品页面优化与更新 | ljh004 先给我这条链接的优化建议，先别提交 |
-| `ljh005` | SKU 体检 | ljh005 检查这个 SKU 有哪些问题 |
-| `ljh006` | 异常货件 | ljh006 列出状态异常的货件 |
-| `ljh007` | 无在售库存报告 | ljh007 查哪些商品已经没有在售库存 |
+| `新版 ljh001` | 岗位助手、模型、等级和 API 中转 | 只改文案模型，先让我看改动。 |
+| `新版 ljh002` | 当前授权账号 | 列出已授权账号和待接受的邀请。 |
+| `新版 ljh003` | 店铺绩效健康快报 | 看［店铺、站点］绩效，列出要处理的事。 |
+| `新版 ljh004` | 商品页面优化与更新 | 优化［店铺、站点、ASIN］，先给建议，别提交。 |
+| `新版 ljh005` | SKU 体检 | 查［店铺、站点、SKU］的利润、库存和退款。 |
+| `新版 ljh006` | 异常货件 | 列出［店铺、站点］的异常货件和原因。 |
+| `新版 ljh007` | 有库存却没在售的商品 | 找出［店铺、站点］有库存却没在卖的 SKU。 |
 
-**改模型**　第一次使用时，主负责人分别确认正式文案、给生图用的提示词、实际生图。以后改其中一项也用 `ljh001`。具体可选助手、型号和等级以当前设备和公司授权为准。
-
-**管账号**　`ljh002` 仅限 GitHub 主负责人。查看名单不会移除任何人。核对具体账号并确认后，程序重新查询 GitHub 授权状态。已复制的文件无法远程收回，其他服务的权限请分别收回。
-
-**看审批**　对总负责人说「我要审批」。可以采用、退回或写意见让它重新提炼。审批记忆不会授权扣费、修改库存或发布商品。
-
-旧版编号已经顺延。若看到旧号提示，请按本表确认用途。安装、查看技能表和查看账号均不会自动上架。
-
----
-
-这是公开安装说明。业务程序和资料保存在公司私有仓库。读到本页不代表已获得访问权。没有开通 GitHub 写权限、网络不通或登录失效时，请看总负责人的提示，不要反复重装。
+查看账号不会撤权，移除需 GitHub 主负责人核对确认。安装、查表和记忆审批都不会自动付费或上架。正式版和技能更新后，本页一起更新。

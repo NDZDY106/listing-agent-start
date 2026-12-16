@@ -5,12 +5,12 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
 
 # 安装 AI 自动上架 · v13
 
-用户授权安装时，先说明将验证 GitHub 身份、按需安装官方工具并读取公司私库。只指导本人在 GitHub 登录，不索要密码、验证码、访问令牌或审批口令。全程不要切换其他项目的账号，不覆盖已有同名目录。
+先确认用户明确要求安装或更新。在操作前，先说明将验证 GitHub 身份、按需安装官方工具并读取公司私库。GitHub 用本人账号，其他服务由公司提供。只指导本人在官网登录，不索要密码、验证码、访问令牌或审批口令。全程不要切换其他项目的账号，不覆盖已有同名目录。
 
 ## 怎样执行
 
-- 仅适用于 Windows 10/11 x64 和有本机执行权限的助手。无本机权限时说明需要切换到本机助手，别声称已安装。
-- 从 GitHub 的 `NDZDY106/listing-agent-start` 获取本页原文。只在用户明确选择安装时运行下方唯一的 PowerShell 安装指令。用本机 Windows PowerShell 5.1 或更新版本，一次执行整段 UTF-8 指令。不要让员工手工粘贴脚本。首次浏览器登录须由本人完成。
+- 仅适用于 Windows 10/11 x64 和有本机执行权限的助手。无本机权限时说明使用[新电脑安装指令](https://github.com/NDZDY106/listing-agent-start#第一次安装指令)，别声称已安装。
+- 从 GitHub 的 `NDZDY106/listing-agent-start` 获取本页原文。只在用户明确选择安装时运行下方唯一的 PowerShell 安装指令。用本机 Windows PowerShell 5.1 或更新版本，一次执行整段 UTF-8 指令。不要让员工手工粘贴脚本。首次浏览器登录须由本人完成。若对话不能实时显示输出，提前告诉用户本机将复制两行入组申请，收到邀请后到 [GitHub 通知](https://github.com/notifications) 或邀请邮件点 Accept invitation。
 - 安装指令读取本人可访问的发布者仓库名，在本机匹配公司项目，只访问匹配到的私库首页。不得展示其他仓库或上传本机资料。
 - 显示「申请已复制」时立刻通知员工把剪贴板内容通过公司私聊发给负责人。等待期间保留原进程，不重复启动。员工接受 GitHub 邀请后自动复查。超时或掉线后重新读最新版说明再继续。
 - 核对失败时停止并告诉用户具体一步，不能换不明来源下载。不要把命令输出中的账号、路径、业务内容或登录码转发到外部。
@@ -67,7 +67,8 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
  if(!$repo){
     $note="请邀请我加入自动上架团队。"+[Environment]::NewLine+"GitHub 用户名："+$login
     Set-Clipboard -Value $note
-    Write-Host '申请已复制。请粘贴到公司私聊发给负责人，在 GitHub 通知里接受邀请。我会自动复查。'
+    Write-Host '申请已复制。请粘贴到公司私聊发给负责人，收到邀请后用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
+    try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
     for($i=0;$i -lt 90 -and !$repo;$i++){
        Start-Sleep -Seconds 10
        $repo=Find-InstallSource
@@ -89,4 +90,4 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
 }
 ~~~
 
-员工需要查用途时，读取[安装首页的技能表](https://github.com/NDZDY106/listing-agent-start#技能表)。安装步骤不自动邀请或批准任何账号。
+员工需要查用途时，读取[安装首页的技能表](https://github.com/NDZDY106/listing-agent-start#技能表)。安装步骤不自动邀请或批准任何账号。遇到登录问题，可在[初期准备](https://github.com/NDZDY106/listing-agent-start#初期准备)找到官网。
