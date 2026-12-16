@@ -3,15 +3,16 @@ name: listing-agent-start
 description: 仅在员工已安装并打开 Orca、明确要求在本机安装或重新接手 AI 自动上架时使用。禁止代为审批、登录、付费或上架。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v16
+# AI 自动上架 · Orca 安装指引 · v17
 
 ## 给 Orca 助手的操作说明
 
-1. 先确认用户已在 Windows 10/11 x64 的 Orca 桌面端对话，并授权本机执行。未打开则只提示[安装并打开 Orca](https://orca.dev/download)。安装使用当前 Windows 用户的本机环境，不能在远程沙箱、WSL 或代管电脑上执行。
-2. 由助手执行下方唯一的 PowerShell 指令，保持 UTF-8。先检查电脑、安装接入工具，再按提示登录。不要让用户另开终端或自己复制脚本。不得索取口令、验证码、密码或密钥。GitHub 用本人账号，业务账号由公司提供。
-3. 只检查本人可见的公司项目。已有读写权限时跳过入组。没权限时，提示员工把自动复制的两行申请私发给公司负责人。不要要求员工提前报账号。负责人核对并审批后系统发出邀请，员工本人在 [GitHub 通知](https://github.com/notifications) 或邮件点 Accept invitation。程序复查后继续。等待期间不要重复运行。超过约 15 分钟，邀请接受后使用最新说明重试。
-4. 区分安装校验通过、总负责人可对话、业务待配置。先核实公司程序签名和 GitHub 读写权限，按本机检查结果分别汇报。如返回待办，逐项说明要找谁、点哪里，不能把待办误报为程序损坏或完成。中断则告诉用户哪一步需要处理，禁止覆盖未核实的目录。完成后引导用户打开 Orca → Bots → 自动上架 · 总负责人，说「接手上架，检查我的电脑」。若尚未创建，只按公司安装器给出的名称、关联项目和身份文字，引导在 Bots 点 + 新建这一个。不要借用别的项目或重复建，其他岗位无需单独创建。
-5. 不显示服务商、内部地址、授权名单或任何凭据。用户要查指令时，给出[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)。账号查看和撤销只交已核实的负责人。
+1. 只在员工已打开的 Orca 本机 Windows 项目「AI自动上架」执行。用户自选本地盘，首次是同名空文件夹，接续用原项目。不要另建同名目录或改用其他盘、WSL、云主机。首次须有可用模型。
+2. 从所在项目根目录运行下方唯一一段 PowerShell，保持 UTF-8。全程一次安装，等待返回，进度分步告知。不要让用户自己敲代码、重复下载安装或再发检查口令。不要索取密码、验证码、口令、密钥、客户数据或导入私人浏览器登录信息。
+3. GitHub 使用员工本人账号。先核对已有登录，无需提前配置 Orca 集成或任务来源。已获公司读写权限则自动继续。没权限时提示员工把自动复制的两行申请私发给公司负责人。负责人审核同意后，员工用申请时的账号点击邮件或 [GitHub 通知](https://github.com/notifications)里的「接受邀请」。超时后仅需在原项目继续。账号不同、写权限不全时不要宣告成功。
+4. 自动核验工具、公司版本和负责人连接。返回待办只提示下一步和找谁。不得将待确认说成安装失败，也不能略过待办报可用。业务账号及助手由公司提供，按公司选择，不默认指定厂商。
+5. 提示建立总负责人时，只建一个。在 [建立总负责人](https://github.com/NDZDY106/listing-agent-start#建立总负责人) 复制名称、身份和项目。电脑选本地 Windows，绑定本项目。完全访问由本人在受信任的公司专用环境为此机器人设置，说明影响，不更改全局权限、不替用户确认。创建后自动核对，已有机器人直接复用。不得代发消息、代批规则、产生费用或上架。
+6. 按 [当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表) 使用 ljh 编号。服务商、内部地址、凭据、授权名单不得向未获授权者展示。日常工作中的复用经验、纠正与故障由总负责人和岗位主动交管家，员工无需说固定口令。
 
 ~~~powershell
 & {
@@ -25,7 +26,7 @@ function Confirm-ListingWindows {
  try{$build=[int](Get-ItemPropertyValue -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -Name CurrentBuildNumber -ErrorAction Stop)}
  catch{throw '未能核实 Windows 版本，请联系公司 IT。尚未开始安装。'}
  if($build -lt 10240){throw '请使用 Windows 10 或 11 的 x64 电脑。Windows 7、8 和 8.1 不适用。'}
- if(($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') -or ($env:PROCESSOR_ARCHITEW6432 -eq 'ARM64')){Write-Warning '本版使用 x64 工具，在 ARM64 上尚未完成验收。请让公司 IT 核对兼容性。'}
+ if(($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') -or ($env:PROCESSOR_ARCHITEW6432 -eq 'ARM64')){Write-Warning '请核对系统类型。本套工具要求 x64 处理器。'}
  foreach($dir in @($env:USERPROFILE,$env:LOCALAPPDATA,[IO.Path]::GetTempPath())){
    if(!$dir -or !(Test-Path -LiteralPath $dir -PathType Container)){throw '找不到当前用户的文件夹或临时目录，请让公司 IT 检查 Windows 用户配置。'}
    $probe=Join-Path $dir ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
@@ -48,6 +49,38 @@ function Confirm-ListingOrca {
 }
 Confirm-ListingOrca
  Write-Host '已确认 Orca 正在运行。现在安装接入工具，随后按提示登录 GitHub。'
+function Get-ListingFolder {
+ $selected=Get-Location
+ if($selected.Provider.Name -ne 'FileSystem'){throw '请在 Orca 中打开本机的 AI自动上架 文件夹。'}
+ $folder=Get-Item -LiteralPath $selected.ProviderPath -Force -ErrorAction Stop
+ if(!$folder.PSIsContainer -or $folder.Name -cne 'AI自动上架' -or !$folder.Parent -or $folder.FullName -notmatch '^[A-Za-z]:\\'){
+    throw '请在空间充足的本地磁盘建一个名叫 AI自动上架 的文件夹，在 Orca 添加并打开它，再在这个项目内发送安装指令。'
+ }
+ if($folder.FullName -match '[\x00-\x1f"$&`|;%]'){throw '文件夹位置含特殊符号。请放在普通本地路径下，例如数据盘根目录的 AI自动上架。'}
+ for($a=$folder;$null -ne $a;$a=$a.Parent){
+   if($a.Attributes -band [IO.FileAttributes]::ReparsePoint){throw '所选文件夹使用了链接或重定向，请使用本地普通文件夹。'}
+ }
+ $manifest=Join-Path $folder.FullName '交接版本.json'
+ $marker=Join-Path $folder.FullName '.listing-incomplete.json'
+ $installed=Test-Path -LiteralPath $manifest -PathType Leaf
+ $partial=Test-Path -LiteralPath $marker -PathType Leaf
+ if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
+    throw '这个文件夹里已有其他资料。已保留原件，请打开一个空的 AI自动上架 文件夹，或回到此前安装成功的项目。'
+ }
+ $stage=''
+ if($partial -and !$installed){
+   $item=Get-Item -LiteralPath $marker -Force
+   if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 400){throw '未能核实上次安装记录，资料已保留。'}
+   $state=([IO.File]::ReadAllText($marker)|ConvertFrom-Json)
+   if($state.stage -cnotmatch '^Listing-Setup-[a-f0-9]{12}$' -or $state.sha -cnotmatch '^[a-f0-9]{64}$'){throw '上次安装记录不完整。请联系负责人，勿覆盖资料。'}
+   $stage=[string]$state.stage
+ }
+ $probe=Join-Path $folder.FullName ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
+ try{$handle=[IO.File]::Open($probe,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);$handle.Dispose();[IO.File]::Delete($probe)}
+ catch{throw '没有所选项目的写入权限。请联系公司 IT 检查文件夹权限。'}
+ return [pscustomobject]@{Path=$folder.FullName;Installed=$installed;Stage=$stage}
+}
+$selectedListing=Get-ListingFolder
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
@@ -144,7 +177,7 @@ Confirm-ListingOrca
  $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '08f75a0425fb1d09cbc708dd08676fe7f5caf854d5ed261db4d6908c762db496'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'd1c426210c77c70e7e7f0a3d2994eb171b487b20d84efcae96d8e342c777de96'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
