@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动上架。仅用于用户明确要求接入该项目时。查商品、审批、扣费和上架不要调用此安装技能。
 ---
 
-# 安装 AI 自动上架 · v13
+# 安装 AI 自动上架 · v14
 
 先确认用户明确要求安装或更新。在操作前，先说明将验证 GitHub 身份、按需安装官方工具并读取公司私库。GitHub 用本人账号，其他服务由公司提供。只指导本人在官网登录，不索要密码、验证码、访问令牌或审批口令。全程不要切换其他项目的账号，不覆盖已有同名目录。
 
@@ -22,20 +22,31 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
  $ProgressPreference='SilentlyContinue'
  if(-not [Environment]::Is64BitOperatingSystem -or $env:OS -ne 'Windows_NT'){throw '需要 64 位 Windows 电脑。'}
  if($env:GH_TOKEN -or $env:GITHUB_TOKEN -or ($env:GH_HOST -and $env:GH_HOST -ne 'github.com')){throw '当前终端使用了其他账号配置。请改用本人的普通 Windows 登录环境，不要复制令牌。'}
+ [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
  $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12))
  $gh=Join-Path $homeGh 'bin/gh.exe'
- if(!(Test-Path -LiteralPath $gh -PathType Leaf)){
+ if(!(Test-Path -LiteralPath $gh -PathType Leaf) -or (Get-FileHash -LiteralPath $gh).Hash -ne $appHash){
     [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
     $null=[IO.Directory]::CreateDirectory($dir)
     $zip=Join-Path $dir ($zipHash+'.zip')
     if(!(Test-Path -LiteralPath $zip) -or (Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){
-       Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' -OutFile $zip -TimeoutSec 160
+       for($try=1;$try -le 3;$try++){
+         try{
+            Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' -OutFile $zip -TimeoutSec 160
+            if((Get-FileHash -LiteralPath $zip).Hash -eq $zipHash){break}
+         }catch{if($try -eq 3){throw 'GitHub 工具下载中断。请检查网络后重发原指令。'}}
+         Start-Sleep -Seconds 2
+       }
     }
     if((Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){throw 'GitHub 工具下载不完整。请检查网络后重新接手。'}
-    if(Test-Path -LiteralPath $homeGh){throw '发现不完整的工具目录，已保留现场。请让负责人检查。'}
+    if(Test-Path -LiteralPath $homeGh){
+       $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12)+'-'+[guid]::NewGuid().ToString('N'))
+       $gh=Join-Path $homeGh 'bin/gh.exe'
+       Write-Host '上次安装未完成。原目录已保留，正在使用已核对的官方安装包恢复。'
+    }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip,$homeGh)
  }
@@ -49,11 +60,23 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
     try{return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
  }
  function Find-InstallSource {
-    $names=& $gh repo list NDZDY106 --visibility private --limit 200 --json nameWithOwner --jq '.[].nameWithOwner'
-    if($LASTEXITCODE -ne 0){throw 'GitHub 暂时无法核对访问权。请确认已登录并保持联网。'}
-    foreach($n in $names){
-      if((Get-InstallHash ([Text.Encoding]::UTF8.GetBytes($n.ToLowerInvariant()))) -eq 'd3056be46e2fd05f0aa8d46b300d41ed17cce6f9abee137ae6f6620c406d8ffc'){return $n}
-    }
+    $limit=200
+    do{
+       for($attempt=1;$attempt -le 3;$attempt++){
+          try{
+             $names=@(& $gh repo list NDZDY106 --visibility private --limit $limit --json nameWithOwner --jq '.[].nameWithOwner' 2>$null)
+             if(!$LASTEXITCODE){break}
+          }catch{}
+          if($attempt -eq 3){throw 'GitHub 暂时无法核对访问权。请确认网络后重发原指令，无需重复申请。'}
+          Start-Sleep -Seconds 3
+       }
+       foreach($n in $names){
+         if((Get-InstallHash ([Text.Encoding]::UTF8.GetBytes($n.ToLowerInvariant()))) -eq 'd3056be46e2fd05f0aa8d46b300d41ed17cce6f9abee137ae6f6620c406d8ffc'){return $n}
+       }
+       if($names.Count -lt $limit){return}
+       $limit+=200
+    }while($limit -le 10000)
+    throw '可见项目太多，暂时无法确定公司的安装来源。请让公司负责人核查。'
  }
  $login=Get-LoginForInstall
  if(!$login){
@@ -66,22 +89,37 @@ description: 在 Windows 上首次安装、重新接手或更新公司 AI 自动
  $repo=Find-InstallSource
  if(!$repo){
     $note="请邀请我加入自动上架团队。"+[Environment]::NewLine+"GitHub 用户名："+$login
-    Set-Clipboard -Value $note
-    Write-Host '申请已复制。请粘贴到公司私聊发给负责人，收到邀请后用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
-    try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
-    for($i=0;$i -lt 90 -and !$repo;$i++){
-       Start-Sleep -Seconds 10
-       $repo=Find-InstallSource
+    try{
+       Set-Clipboard -Value $note -ErrorAction Stop
+       Write-Host '申请已复制。请粘贴到公司私聊发给负责人。'
+    }catch{
+       Write-Host '未能自动复制。请把下面两行复制到公司私聊发给负责人。'
+       Write-Host $note
     }
+    Write-Host '收到邀请后用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
+    try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
+    $until=[DateTime]::UtcNow.AddMinutes(15)
+    $interrupted=$false
+    while(!$repo -and [DateTime]::UtcNow -lt $until){
+       Start-Sleep -Seconds 10
+       try{
+          $repo=Find-InstallSource
+          $interrupted=$false
+       }catch{
+          if(!$interrupted){Write-Host '正在等 GitHub 恢复连接。已经发过的申请不用重发。'}
+          $interrupted=$true
+       }
+    }
+    if(!$repo -and $interrupted){throw '网络恢复后重发原安装指令，我会重新检查权限。'}
     if(!$repo){throw '还未收到访问权。接受邀请后请重新发一次安装指令。'}
  }
  if((Get-LoginForInstall) -ne $login){throw '登录身份已变化，请用申请时的账号重新接手。'}
  $meta=& $gh api --hostname github.com "repos/$repo" --jq '[.private,.permissions.pull,.permissions.push]'
- if($LASTEXITCODE -ne 0 -or ($meta -replace '\s','') -ne '[true,true,true]'){throw '仓库读写权限未确认，请负责人核对权限。'}
+ if($LASTEXITCODE -ne 0 -or (($meta -join '') -replace '\s','') -ne '[true,true,true]'){throw '仓库读写权限未确认，请负责人核对权限。'}
  $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '4086afc6e7a7717a3403b3f4853c5d36a0f1d5b08432e5085d8d5e2ec1d2da43'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '11fdbc2fc483d2b49a8b284f0f72f77ff0c863649296c43dcbc4dcbf4a48f57f'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
