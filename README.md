@@ -1,6 +1,6 @@
 # AI 自动上架
 
-Windows 10 / 11 x64　·　正式版 **v14**　·　[安装指令](#第一次安装指令)　[操作步骤](#操作步骤)　[技能表](#技能表)
+Windows 10 / 11 x64　·　正式版 **v15**　·　[安装指令](#第一次安装指令)　[操作步骤](#操作步骤)　[技能表](#技能表)
 
 ## 初期准备
 
@@ -44,7 +44,7 @@ GitHub 以外的业务账号和密钥由公司提供。只在官方页面或私�
 按 Windows 键，搜索并打开 **Windows PowerShell**。点下方代码右上角的复制按钮，粘贴，按回车。保持窗口打开，按提示登录。不用自己下载项目压缩包。
 
 ~~~powershell
-& { $ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $d=(New-Object Net.WebClient).DownloadData('https://raw.githubusercontent.com/NDZDY106/listing-agent-start/main/SKILL.md'); if([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($d)).Replace('-','') -ne '6d959f6f3cd8e236222663957ed4a41f029ff85cf543d87fd9d3e9fe98ba07d8'){throw '说明已更新或下载不完整。请刷新 GitHub 首页，重新复制最新指令。'}; $b=[Text.Encoding]::UTF8.GetString($d) -split '(?m)^~~~'; if($b.Count -ne 3 -or !$b[1].StartsWith("powershell")){throw '未找到唯一的安装指令。请联系公司负责人。'}; & ([ScriptBlock]::Create($b[1].Substring(10).Trim())) }
+& { $ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $d=(New-Object Net.WebClient).DownloadData('https://raw.githubusercontent.com/NDZDY106/listing-agent-start/main/SKILL.md'); if([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($d)).Replace('-','') -ne '7d72ba95be10d17dd935fa41c084cf448bf2db7221068448253d0fcd897d0a78'){throw '说明已更新或下载不完整。请刷新 GitHub 首页，重新复制最新指令。'}; $b=[Text.Encoding]::UTF8.GetString($d) -split '(?m)^~~~'; if($b.Count -ne 3 -or !$b[1].StartsWith("powershell")){throw '未找到唯一的安装指令。请联系公司负责人。'}; & ([ScriptBlock]::Create($b[1].Substring(10).Trim())) }
 ~~~
 
 这条指令核对[本页安装技能](SKILL.md)后执行。只选一种装法。出现版本变化提示时，刷新本页重新复制。
