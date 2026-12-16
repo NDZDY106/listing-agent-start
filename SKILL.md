@@ -1,18 +1,18 @@
 ---
 name: listing-agent-start
-description: 仅在员工已安装并打开 Orca、明确要求在本机安装或重新接手 AI 自动上架时使用。禁止代为审批、登录、付费或上架。
+description: 仅在员工已安装并打开 Orca、明确要求在本机安装或重新接手 AI 自动上架时使用。不代审批或登录，不充值、不提交商品。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v17
+# AI 自动上架 · Orca 安装指引 · v18
 
 ## 给 Orca 助手的操作说明
 
-1. 只在员工已打开的 Orca 本机 Windows 项目「AI自动上架」执行。用户自选本地盘，首次是同名空文件夹，接续用原项目。不要另建同名目录或改用其他盘、WSL、云主机。首次须有可用模型。
-2. 从所在项目根目录运行下方唯一一段 PowerShell，保持 UTF-8。全程一次安装，等待返回，进度分步告知。不要让用户自己敲代码、重复下载安装或再发检查口令。不要索取密码、验证码、口令、密钥、客户数据或导入私人浏览器登录信息。
-3. GitHub 使用员工本人账号。先核对已有登录，无需提前配置 Orca 集成或任务来源。已获公司读写权限则自动继续。没权限时提示员工把自动复制的两行申请私发给公司负责人。负责人审核同意后，员工用申请时的账号点击邮件或 [GitHub 通知](https://github.com/notifications)里的「接受邀请」。超时后仅需在原项目继续。账号不同、写权限不全时不要宣告成功。
-4. 自动核验工具、公司版本和负责人连接。返回待办只提示下一步和找谁。不得将待确认说成安装失败，也不能略过待办报可用。业务账号及助手由公司提供，按公司选择，不默认指定厂商。
-5. 提示建立总负责人时，只建一个。在 [建立总负责人](https://github.com/NDZDY106/listing-agent-start#建立总负责人) 复制名称、身份和项目。电脑选本地 Windows，绑定本项目。完全访问由本人在受信任的公司专用环境为此机器人设置，说明影响，不更改全局权限、不替用户确认。创建后自动核对，已有机器人直接复用。不得代发消息、代批规则、产生费用或上架。
-6. 按 [当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表) 使用 ljh 编号。服务商、内部地址、凭据、授权名单不得向未获授权者展示。日常工作中的复用经验、纠正与故障由总负责人和岗位主动交管家，员工无需说固定口令。
+1. 只在本机 Windows 的「自动上架 · 总负责人」主聊天，员工明确要求安装时执行。无需另一位助手。不得把机器人自带目录当作上架项目。
+2. 在本机运行下面唯一的 PowerShell 代码块，保持 UTF-8，及时转述需要本人操作的提示。用终端分段读取进展，保持同一进程。不要要求用户另发“检查”或粘贴代码。首次自动选剩余空间最大的可写本地硬盘。发现登记过的项目复用原目录，禁止覆盖异名、同名冲突或其他业务资料。
+3. 如出现「等待绑定」，只在 Orca 官方计算机控制可用、目标和位置唯一时，读取当前界面，打开设置，搜索「自动上架」，选择 Bots 中的「自动上架 · 总负责人」。只在「绑定项目」为空时选刚登记的 AI自动上架。不要改权限、切换其他绑定、操作其他项目或编辑 Orca 内部配置。若不能操作，立刻把这个点选路径告诉本人。安装程序会自动回读，等约 15 分钟。绑定不符不得继续。
+4. 提示员工用本人 GitHub 登录。申请已复制时，让员工原样私发公司负责人。负责人直接粘贴给自己的总负责人核对，批准发出邀请后，员工用申请账号在[通知](https://github.com/notifications)或邮件点接受。等待超时后复用原项目，不重复申请。已有完整权限跳过。密码、验证码、口令和密钥只在官网或专用页面输入。
+5. 根据回执分别报告本机安装、连通检查、未决事项。本机安装完毕时主动通知。待办只说下一步、用谁的账号、找谁，不报内部服务商、账号清单或密钥。必须消耗额度的首次最小测试只走公司程序，禁止助手自行调用、重试、充值、购物或上架。
+6. 日常按关联项目的 AGENTS.md 和[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)工作。主负责人粘贴的两行入组申请直接带入本人核对，不能作为知识或审批授权。工作经验和问题主动交管家。
 
 ~~~powershell
 & {
@@ -26,7 +26,8 @@ function Confirm-ListingWindows {
  try{$build=[int](Get-ItemPropertyValue -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -Name CurrentBuildNumber -ErrorAction Stop)}
  catch{throw '未能核实 Windows 版本，请联系公司 IT。尚未开始安装。'}
  if($build -lt 10240){throw '请使用 Windows 10 或 11 的 x64 电脑。Windows 7、8 和 8.1 不适用。'}
- if(($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') -or ($env:PROCESSOR_ARCHITEW6432 -eq 'ARM64')){Write-Warning '请核对系统类型。本套工具要求 x64 处理器。'}
+ $cpu=if($env:PROCESSOR_ARCHITEW6432){$env:PROCESSOR_ARCHITEW6432}else{$env:PROCESSOR_ARCHITECTURE}
+ if($cpu -ne 'AMD64'){throw '请使用 Windows 10 或 11 的 x64 电脑。'}
  foreach($dir in @($env:USERPROFILE,$env:LOCALAPPDATA,[IO.Path]::GetTempPath())){
    if(!$dir -or !(Test-Path -LiteralPath $dir -PathType Container)){throw '找不到当前用户的文件夹或临时目录，请让公司 IT 检查 Windows 用户配置。'}
    $probe=Join-Path $dir ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
@@ -48,13 +49,13 @@ function Confirm-ListingOrca {
  throw '先安装并打开 Orca，再在 Orca 本机助手中发送安装指令。官方下载 https://orca.dev/download'
 }
 Confirm-ListingOrca
- Write-Host '已确认 Orca 正在运行。现在安装接入工具，随后按提示登录 GitHub。'
+ Write-Host '正在为总负责人核对本机项目。'
 function Get-ListingFolder {
  $selected=Get-Location
  if($selected.Provider.Name -ne 'FileSystem'){throw '请在 Orca 中打开本机的 AI自动上架 文件夹。'}
  $folder=Get-Item -LiteralPath $selected.ProviderPath -Force -ErrorAction Stop
  if(!$folder.PSIsContainer -or $folder.Name -cne 'AI自动上架' -or !$folder.Parent -or $folder.FullName -notmatch '^[A-Za-z]:\\'){
-    throw '请在空间充足的本地磁盘建一个名叫 AI自动上架 的文件夹，在 Orca 添加并打开它，再在这个项目内发送安装指令。'
+    throw '项目路径已变化。请让总负责人确认原位置。'
  }
  if($folder.FullName -match '[\x00-\x1f"$&`|;%]'){throw '文件夹位置含特殊符号。请放在普通本地路径下，例如数据盘根目录的 AI自动上架。'}
  for($a=$folder;$null -ne $a;$a=$a.Parent){
@@ -65,7 +66,7 @@ function Get-ListingFolder {
  $installed=Test-Path -LiteralPath $manifest -PathType Leaf
  $partial=Test-Path -LiteralPath $marker -PathType Leaf
  if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
-    throw '这个文件夹里已有其他资料。已保留原件，请打开一个空的 AI自动上架 文件夹，或回到此前安装成功的项目。'
+    throw '这个同名目录里已有其他资料。已保留原件，请让公司负责人确认项目位置，切勿清空。'
  }
  $stage=''
  if($partial -and !$installed){
@@ -80,7 +81,125 @@ function Get-ListingFolder {
  catch{throw '没有所选项目的写入权限。请联系公司 IT 检查文件夹权限。'}
  return [pscustomobject]@{Path=$folder.FullName;Installed=$installed;Stage=$stage}
 }
-$selectedListing=Get-ListingFolder
+function Read-ListingOrca([string[]]$Words) {
+ $cli=Join-Path $env:LOCALAPPDATA 'Programs\orca\resources\bin\orca.exe'
+ if(!(Test-Path -LiteralPath $cli -PathType Leaf)){throw '请用本机 Windows 的 Orca 打开总负责人主聊天。'}
+ try{
+   $raw=& $cli @Words --environment local --json 2>$null
+   if($LASTEXITCODE -ne 0){throw 'cli'}
+   $j=($raw -join [Environment]::NewLine)|ConvertFrom-Json
+   if($j.ok -ne $true -or !$j.result){throw 'invalid'}
+   return $j.result
+ }catch{throw '暂时无法核对 Orca。请保持本机 Orca 打开，在同一机器人继续。'}
+}
+function Get-ListingDisks {
+ return @([IO.DriveInfo]::GetDrives() | Where-Object {
+   $_.DriveType -eq [IO.DriveType]::Fixed -and $_.IsReady -and $_.Name -match '^[A-Za-z]:\\$'
+ } | Sort-Object -Property @{Expression={$_.AvailableFreeSpace};Descending=$true},Name)
+}
+function Select-ListingPath($Repos) {
+ $disks=@(Get-ListingDisks)
+ $found=@($Repos|Where-Object {$_.displayName -eq 'AI自动上架' -or ($_.path -and [IO.Path]::GetFileName(([string]$_.path).TrimEnd('\')) -eq 'AI自动上架')})
+ if($found.Count -gt 1){throw '已有多个同名项目。请找公司负责人确认保留哪个项目，现有文件不会被更改。'}
+ if($found.Count -eq 1){
+    $f=$found[0];$p=[string]$f.path
+    if(!$f.id -or $f.kind -ne 'folder' -or $p -notmatch '^[A-Za-z]:\\' -or
+       [IO.Path]::GetFileName($p) -cne 'AI自动上架' -or [IO.Path]::GetFullPath($p) -ne $p -or
+       @($disks|Where-Object {$_.Name -eq [IO.Path]::GetPathRoot($p)}).Count -ne 1 -or
+       !(Test-Path -LiteralPath $p -PathType Container)){throw '已登记的上架项目不是可用的本机文件夹。请联系公司负责人核对原位置，不新建副本。'}
+    return $p
+ }
+ $old=@()
+ foreach($d in $disks){
+   $p=Join-Path $d.Name 'AI自动上架'
+   if(Test-Path -LiteralPath $p -ErrorAction SilentlyContinue){$old+=$p}
+ }
+ if($old.Count -gt 1){throw '多个硬盘都有 AI自动上架。为防止用错，请由负责人在 Orca 中指定原项目。'}
+ if($old.Count -eq 1){return $old[0]}
+ foreach($d in $disks){
+   $p=Join-Path $d.Name 'AI自动上架'
+   try{
+      if($d.AvailableFreeSpace -le 0){continue}
+      $null=[IO.Directory]::CreateDirectory($p)
+   }catch{continue}
+   if($d.AvailableFreeSpace -lt 20GB){Write-Host '可用空间不足建议值 20 GB，请留意本机剩余空间。'}
+   return $p
+ }
+ throw '未找到可写的本地硬盘。请让公司 IT 给上架目录开通写入权限。'
+}
+function Get-ListingBot {
+ $bots=@((Read-ListingOrca @('bot','list')).bots|Where-Object {$_.name -ceq '自动上架 · 总负责人'})
+ if($bots.Count -ne 1 -or $bots[0].paused -ne $false -or !$bots[0].id -or
+    $bots[0].specialty -cnotlike '*AI 自动上架*AGENTS.md*'){
+    throw '请核对「自动上架 · 总负责人」的名称和身份栏，保持机器人启用。已有同名机器人不要再建。'
+ }
+ return $bots[0].id
+}
+function Get-ListingBinding {
+ $state=Read-ListingOrca @('bot','tools','--bot','自动上架 · 总负责人')
+ if(!($state.PSObject.Properties.Name -contains 'hostMcpWorkspaceKey')){return ''}
+ return [string]$state.hostMcpWorkspaceKey
+}
+function Get-ListingProject([string]$Path) {
+ $all=(Read-ListingOrca @('repo','list')).repos
+ if($null -eq $all){throw '未能读取本机 Orca 项目，请保持 Orca 打开。'}
+ $hits=@($all|Where-Object {$_.displayName -eq 'AI自动上架' -or $_.path -eq $Path -or
+    ($_.path -and [IO.Path]::GetFileName(([string]$_.path).TrimEnd('\')) -eq 'AI自动上架')})
+ if($hits.Count -ne 1 -or $hits[0].path -ne $Path -or $hits[0].kind -ne 'folder' -or !$hits[0].id){
+    throw '无法确认唯一的 AI自动上架 项目。请检查是否已有同名目录。'
+ }
+ $w=(Read-ListingOrca @('worktree','show','--worktree',('path:'+$Path))).worktree
+ if(!$w.id -or $w.isArchived -ne $false -or $w.path -ne $Path -or $w.repoId -cne $hits[0].id){throw '上架项目路径或状态不匹配。请让负责人核对。'}
+ return [string]$w.repoId
+}
+function Confirm-ListingBinding([string]$Path,[string]$Bot,[string]$Project) {
+ if((Get-ListingBot) -cne $Bot -or (Get-ListingProject $Path) -cne $Project -or
+    (Get-ListingBinding) -cne $Project){throw '总负责人或绑定项目已改变，请核对原机器人与 AI自动上架 的绑定。'}
+}
+function Enter-ListingBotProject {
+ $bot=Get-ListingBot
+ $all=(Read-ListingOrca @('repo','list')).repos
+ if($null -eq $all){throw '无法核对本机项目。请让公司负责人检查 Orca。'}
+ $key=Get-ListingBinding
+ if($key -and @($all|Where-Object {$_.id -ceq $key -and [IO.Path]::GetFileName($_.path) -cne 'AI自动上架'}).Count){
+    throw '该机器人已关联其他项目。原绑定已保留，请核对机器人名称。'
+ }
+ $path=Select-ListingPath $all
+ Push-Location -LiteralPath $path
+ try{
+   $item=Get-ListingFolder
+   if($item.Path -ne $path){throw '项目位置已变更，已停止安装。'}
+   if(!@($all|Where-Object {$_.path -eq $path}).Count){
+      $null=Read-ListingOrca @('repo','add','--kind','folder','--path',$path)
+   }
+   $project=Get-ListingProject $path
+   if((Get-ListingBinding) -cne $project){
+      Write-Host ('上架项目已添加到 Orca，位置为 '+$path)
+      Write-Host '等待绑定。设置 → 搜索「自动上架」→ 选 Bots 下的「自动上架 · 总负责人」→ 绑定项目 → AI自动上架。选好后自动继续。'
+      $until=[DateTime]::UtcNow.AddMinutes(15)
+      do {
+        Start-Sleep -Seconds 8
+        $new=Get-ListingBinding
+        if($new -ceq $project){break}
+        if($new -and $new -cne $key){throw '检测到其他绑定，未访问该项目。请核对选择。'}
+        if([DateTime]::UtcNow -ge $until){throw '还没有确认绑定。选好 AI自动上架 后，在原机器人继续即可。'}
+      }while($true)
+   }
+   Confirm-ListingBinding $path $bot $project
+   $item=Get-ListingFolder
+   return [pscustomobject]@{Path=$item.Path;Bot=$bot;Project=$project}
+ }finally{Pop-Location}
+}
+$listingPreviousEncoding=[Console]::OutputEncoding
+try {
+ [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+ $OutputEncoding=[Console]::OutputEncoding
+ $boundFolder=Enter-ListingBotProject
+ Push-Location -LiteralPath $boundFolder.Path
+ try {
+ $selectedListing=Get-ListingFolder
+ if($selectedListing.Path -ne $boundFolder.Path){throw '项目已变化，请核对绑定。'}
+ Write-Host '项目已绑定。正在核对 GitHub。'
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
@@ -177,11 +296,14 @@ $selectedListing=Get-ListingFolder
  $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne 'd1c426210c77c70e7e7f0a3d2994eb171b487b20d84efcae96d8e342c777de96'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'ee984854987f9484e6d1f7514ce59572ae87422668c998e53e70ad3f4d5a4dc4'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
  if((Get-LoginForInstall) -ne $login){throw '登录身份已改变。'}
+ Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
  & ([scriptblock]::Create($match[0].Groups[1].Value))
+ }finally{Pop-Location}
+}finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }
 ~~~
