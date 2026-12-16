@@ -18,6 +18,15 @@ description: 仅在员工已安装并打开 Orca、明确要求在本机安装�
 & {
  $ErrorActionPreference='Stop'
  $ProgressPreference='SilentlyContinue'
+$listingModules=[Environment]::GetEnvironmentVariable('PSModulePath','Process')
+try{
+ $listingWinModules=[IO.Path]::Combine([Environment]::SystemDirectory,'WindowsPowerShell','v1.0','Modules')
+ if([IO.Directory]::Exists($listingWinModules)){
+   $env:PSModulePath=$listingWinModules+';'+$listingModules
+ }
+ if(!(Get-Command 'Get-FileHash' -CommandType Function,Cmdlet -ErrorAction SilentlyContinue)){
+    throw 'Windows 文件校验工具缺失。请让公司 IT 核对 Windows PowerShell 5.1，确认后在原机器人继续。'
+ }
  if($env:GH_TOKEN -or $env:GITHUB_TOKEN -or ($env:GH_HOST -and $env:GH_HOST -ne 'github.com')){throw '当前终端使用了其他账号配置。请改用本人的普通 Windows 登录环境，不要复制令牌。'}
  [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 function Confirm-ListingWindows {
@@ -305,5 +314,6 @@ try {
  & ([scriptblock]::Create($match[0].Groups[1].Value))
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
+}finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
 }
 ~~~
