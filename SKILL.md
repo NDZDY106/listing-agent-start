@@ -1,20 +1,32 @@
 ---
 name: listing-agent-start
-description: 仅在员工或公司主负责人已安装并打开 Orca，明确要求本机首次安装或接续未完成的安装时使用。不代登录、审批、充值或提交商品。
+description: 仅在员工或公司主负责人明确要求在本机安装 AI 自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v22
+# AI 自动上架 · Orca 安装指引 · v23
 
-## 给 Orca 助手的操作说明
+## 安装与接续
 
-1. 仅在本机 Windows 的「自动上架 · 总负责人」Bot 主聊天执行。员工和公司主负责人使用同一条指令。正常重启回原主聊天查项目和进度，不重装、不重建机器人、不重派原任务。
-2. 运行下方唯一的 PowerShell 代码块，保持 UTF-8，在同一进程分段读取进展。用简短中文及时提示本人点哪里、用谁的账号、缺项找谁。不要让用户粘贴代码或另发检查指令。先查原项目，没有时自动按剩余空间从大到小选可写本地硬盘。不得使用机器人自带目录，不覆盖冲突目录或其他资料。
-3. 出现「等待绑定」时，仅在 Orca 官方计算机控制可用且目标和位置唯一时读取当前界面。设置 → 搜索「自动上架」→ Bots 下的「自动上架 · 总负责人」→ 绑定项目。只在空白时选刚登记的 AI自动上架。不能操作就立即把点选路径告诉本人。程序自动回读约 15 分钟。绑定不符就停，不改权限、不换绑、不操作其他项目、不编辑 Orca 内部配置。
-4. 员工用个人 GitHub，主负责人用公司指定的 GitHub。已有登录时，提示本人核对本机显示的用户名，由本人决定是否继续，账号不符就停。不代点或改用其他账号。本人装机已有项目读写权限时跳过申请和邀请。员工首次申请先核对第二行用户名，再将原两行私发公司主负责人。复制失败从本机提示复制。已申请等待，已有邀请用申请账号在 [GitHub 通知](https://github.com/notifications)或邮件接受。超时先完成绑定或接受邀请，再回原主聊天重发安装页「第一次安装指令」全文，保留原目录和账号，不重复申请。
-5. 仅公司初次启用时由主负责人在原管理机设置审批口令。换机沿用原口令，员工无需设置。登录只用官网或官方窗口，口令和密钥只填对应私密页。不得索取或转述密码、验证码、密钥、账号清单、内部服务商或终端原文。
-6. 在原主聊天主动报告本机依赖、当前账号日常经办资格和每项业务待办。按回执区分配置存在、模型可见、登录、授权和实测，未核实的逐项说明。旧业务签署只影响列明的操作，不阻断员工安装。先免费检查。仅公司程序核实授权、额度、最低用量及无需另付现金后才可做一次最小测试。本版未接通首次安装自动计费测试，未取得回执应列为未实测。失败不重扣，结果不明先核账。助手不得自行试扣、重试、充值、购买或上架。
-7. 日常按关联项目的 AGENTS.md 和[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)工作。公司主负责人单独粘贴完整两行入组申请时，先于回复调用 listing_review_window(section="join", from_chat=true)。只预填，不传申请正文、不回显、不入库、不代签。已开确认页但未预填时引导本人在页内粘贴。重复请回原页，申请过期就单独重贴原两行。页面加载失败先核对 GitHub 身份和原项目连接。由本人核对员工和账号并批准邀请，结果不明查原邀请，不重复提交。
-8. 员工和公司主负责人均可经办本人批次。授权范围内自动使用公司已有额度。超范围、额度不足、到期、续费或另购由系统排队提醒公司主负责人处理，员工不用转告。新增商品由经办人核对选品、货源和最终版本，分开报告确认、提交、平台受理和生效。工作经验和问题交记忆管家。
+1. 只在本人 Windows 电脑的「电商负责人」Bot 原主聊天执行。旧名「自动上架 · 总负责人」可接续。先核对机器人、电脑和项目。重名、两名并存、身份或绑定不符时停下，不重建、不换绑。
+2. 先由本人确认公司授权专机、指定助手、仅你、关闭分享、完全访问及当前主聊天权限。完全访问允许执行命令和修改项目外的文件。由本人在本机器人首页的「自动化」下暂停巡视（Look around），保留 Bots 启用、原机器人和项目后台运行。不暂停正常任务、同步和提醒。不代改权限、分享或巡视设置。
+3. 用 Windows PowerShell 5.1 按 UTF-8 原样运行下方唯一的代码块，在同一进程分段读取进展。不把长脚本或编码全文拼进启动参数。如执行策略允许用 -File，临时脚本须用带 BOM 的 UTF-8，结束后仅清理本次脚本。不绕过执行策略。复用原项目，勿用机器人自带目录，勿覆盖冲突目录。不要让用户粘贴代码或另发检查指令。
+4. 出现「等待绑定」时，仅在 Orca 官方计算机控制可用、目标与位置唯一时读取当前界面。进入「设置 → Bots → 该机器人 → 项目 → 绑定项目」，只在空白时选刚登记的 AI自动上架。不能操作就立即告诉本人点选路径。绑定不符就停，不操作其他项目或编辑 Orca 内部配置。
+5. 员工用个人 GitHub，公司主负责人用公司指定的 GitHub。已有登录请本人核对屏幕上的用户名，账号不符就停。已有项目读写权限跳过申请和邀请。主负责人换机仅在本人确认页输入原审核口令，查不到原记录先核对身份，不重设。员工无需设置审批口令。首次申请请员工核对第二行用户名，把两行原文私发公司主负责人。已申请不重发。已有邀请用申请账号在 [GitHub 通知](https://github.com/notifications)或邮件接受。绑定或邀请超时，完成对应操作后在原主聊天重发安装指令全文。
+6. 在原主聊天按回执报告安装进度、日常经办资格和下一步。配置、登录、授权与实测分开报告。先免费检查，无回执就说未实测。旧版业务签署只影响对应操作。不得自行试扣、重复请求、充值、购买或上架。结果不明先查原单。
+
+## 需要我
+
+- 本人确需操作时，在原主聊天列明下一步、点哪里、用谁的账号和缺权限找谁。仅由已核实的原 Bot 在确有权限时用 listing_needs_you 更新首页「需要你做什么」，同一事项更新原条。不冒充 Bot，不把内部命令发进聊天。不向员工展示内部分工、模型渠道、账号清单或审批入口。未回读不报送达，等待下载或同步无需本人操作。
+- 登录、解密和确认只在官方窗口或对应私密页进行。只连原知识库。管理事项只交经身份核验的 GitHub 主负责人。不索取、转述或记录口令、密码、验证码、密钥或账号清单。首页答复不代替本人审批或签署。
+- 完整的员工入组申请只交经核实的 GitHub 主负责人，在本人主聊天按项目 AGENTS.md 处理。不转述、不重复发邀请、不入库。
+
+## 日常使用
+
+重启按关联项目 AGENTS.md 和签发版本核对原进度，不重装、不重派。[公开技能表](https://github.com/NDZDY106/listing-agent-start#技能表)只显示员工技能。收到「技能表」调用 listing_shortcuts，只展示本次返回。管理项仅限 GitHub 主负责人经身份核验后在本人主聊天查看，不能凭口头声明或仓库写权限推断。
+
+一次只处理一个完整编号。先用 listing_shortcuts 核对本人范围。返回的工具是 listing_business 时，首次只传 code，续答只问本次缺项。本人明确选定已有原件后才用 listing_store_import，不向用户索要工具参数或文件路径。交接不算执行，核对文件不算实时查询。只向用户说操作和结果，不展示内部参数。主动上报收支另用 listing_finance_receipt 的 report 核对本人原句，不传正文。员工只能查询自己的上报，只有 GitHub 主负责人能核对公司账。按原工作单核对经办人、店铺、选品、货源、费用、最终版本和回执。编号不授权付费或上架。
+
+先调用 listing_required_route(query=脱敏问题) 核对工作问题、纠错和经验，早于普通入库。只传问题类型或脱敏短问，不传原信、链接、店名、账号或附件。含验证码、口令、密钥等不得发。缺工具或 verified 不为 true 时暂停相关步骤，禁止转入普通收集。按 must_route 和项目 AGENTS.md 完成专项处理。原文只限专项授权范围，GitHub 主负责人复核批准前不得签发或分发，其他人只读获准的签发总结。通知、分流结果和首页回复均不授权。
 
 ~~~powershell
 & {
@@ -62,16 +74,16 @@ function Confirm-ListingOrca {
  }
  if($elsewhere){throw 'Orca 已打开，但安装位置与公司配置不符。请让公司 IT 核对当前 Windows 用户的默认安装位置，保留原项目和聊天。'}
  if(Test-Path -LiteralPath $expected -PathType Leaf){throw '请打开当前 Windows 用户默认安装的 Orca。若已经打开，请让公司 IT 核对 Orca 是否安装完整。'}
- throw '先安装并打开 Orca，再在总负责人 Bot 主聊天发送安装指令。官方下载 https://orca.dev/download'
+ throw '先安装并打开 Orca，再回原主聊天发送安装指令。官方下载 https://orca.dev/download'
 }
 Confirm-ListingOrca
- Write-Host '正在为总负责人核对本机项目。'
+ Write-Host '正在核对本机的 AI自动上架 项目。'
 function Get-ListingFolder {
  $selected=Get-Location
  if($selected.Provider.Name -ne 'FileSystem'){throw '请在 Orca 中打开本机的 AI自动上架 文件夹。'}
  $folder=Get-Item -LiteralPath $selected.ProviderPath -Force -ErrorAction Stop
  if(!$folder.PSIsContainer -or $folder.Name -cne 'AI自动上架' -or !$folder.Parent -or $folder.FullName -notmatch '^[A-Za-z]:\\'){
-    throw '项目路径已变化。请让总负责人确认原位置。'
+    throw '项目路径已变化。请让公司主负责人核对原位置。'
  }
  if($folder.FullName -match '[\x00-\x1f"$&`|;%]'){throw '文件夹位置含特殊符号。请放在普通本地路径下，例如数据盘根目录的 AI自动上架。'}
  for($a=$folder;$null -ne $a;$a=$a.Parent){
@@ -82,14 +94,14 @@ function Get-ListingFolder {
  $installed=Test-Path -LiteralPath $manifest -PathType Leaf
  $partial=Test-Path -LiteralPath $marker -PathType Leaf
  if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
-    throw '这个同名目录里已有其他资料。已保留原件，请让公司负责人确认项目位置，切勿清空。'
+    throw '这个同名目录里已有其他资料。已保留原件，请让公司主负责人确认项目位置，切勿清空。'
  }
  $stage=''
  if($partial -and !$installed){
    $item=Get-Item -LiteralPath $marker -Force
    if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 400){throw '未能核实上次安装记录，资料已保留。'}
    $state=([IO.File]::ReadAllText($marker)|ConvertFrom-Json)
-   if($state.stage -cnotmatch '^Listing-Setup-[a-f0-9]{12}$' -or $state.sha -cnotmatch '^[a-f0-9]{64}$'){throw '上次安装记录不完整。请联系负责人，勿覆盖资料。'}
+   if($state.stage -cnotmatch '^Listing-Setup-[a-f0-9]{12}$' -or $state.sha -cnotmatch '^[a-f0-9]{64}$'){throw '上次安装记录不完整。请联系公司主负责人，勿覆盖资料。'}
    $stage=[string]$state.stage
  }
  $probe=Join-Path $folder.FullName ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
@@ -105,6 +117,10 @@ function Read-ListingOrca([string[]]$Words) {
    if($LASTEXITCODE -ne 0){throw 'cli'}
    $j=($raw -join [Environment]::NewLine)|ConvertFrom-Json
    if($j.ok -ne $true -or !$j.result){throw 'invalid'}
+   if($Words[1] -ne 'add'){
+      Assert-ListingComplete $j
+      Assert-ListingComplete $j.result
+   }
    return $j.result
  }catch{throw '暂时无法核对 Orca。请保持本机 Orca 打开，在同一机器人继续。'}
 }
@@ -116,13 +132,13 @@ function Get-ListingDisks {
 function Select-ListingPath($Repos) {
  $disks=@(Get-ListingDisks)
  $found=@($Repos|Where-Object {$_.displayName -eq 'AI自动上架' -or ($_.path -and [IO.Path]::GetFileName(([string]$_.path).TrimEnd('\')) -eq 'AI自动上架')})
- if($found.Count -gt 1){throw '已有多个同名项目。请找公司负责人确认保留哪个项目，现有文件不会被更改。'}
+ if($found.Count -gt 1){throw '已有多个同名项目。请找公司主负责人确认保留哪个项目，现有文件不会被更改。'}
  if($found.Count -eq 1){
     $f=$found[0];$p=[string]$f.path
     if(!$f.id -or $f.kind -ne 'folder' -or $p -notmatch '^[A-Za-z]:\\' -or
        [IO.Path]::GetFileName($p) -cne 'AI自动上架' -or [IO.Path]::GetFullPath($p) -ne $p -or
        @($disks|Where-Object {$_.Name -eq [IO.Path]::GetPathRoot($p)}).Count -ne 1 -or
-       !(Test-Path -LiteralPath $p -PathType Container)){throw '已登记的上架项目不是可用的本机文件夹。请联系公司负责人核对原位置，不新建副本。'}
+       !(Test-Path -LiteralPath $p -PathType Container)){throw '已登记的上架项目不是可用的本机文件夹。请联系公司主负责人核对原位置，不新建副本。'}
     return $p
  }
  $old=@()
@@ -130,7 +146,7 @@ function Select-ListingPath($Repos) {
    $p=Join-Path $d.Name 'AI自动上架'
    if(Test-Path -LiteralPath $p -ErrorAction SilentlyContinue){$old+=$p}
  }
- if($old.Count -gt 1){throw '多个硬盘都有 AI自动上架。为防止用错，请由负责人在 Orca 中指定原项目。'}
+ if($old.Count -gt 1){throw '多个硬盘都有 AI自动上架。为防止用错，请由公司主负责人在 Orca 中指定原项目。'}
  if($old.Count -eq 1){return $old[0]}
  foreach($d in $disks){
    $p=Join-Path $d.Name 'AI自动上架'
@@ -162,16 +178,38 @@ function Select-ListingPath($Repos) {
  }
  throw '未找到可写的本地硬盘。请让公司 IT 给上架目录开通写入权限。'
 }
+$listingBotChoice=@{}
+function Assert-ListingComplete($Value) {
+ if($null -eq $Value -or $Value.redacted -or $Value.partial -or $Value.limited -or
+    $Value.truncated -or $Value.hasMore -or $Value.nextCursor -or $Value.error -or $Value.errors){
+    throw 'Orca 只返回了部分信息，保留原机器人和项目，待完整核对。'
+ }
+}
 function Get-ListingBot {
- $bots=@((Read-ListingOrca @('bot','list')).bots|Where-Object {$_.name -ceq '自动上架 · 总负责人'})
+ $list=Read-ListingOrca @('bot','list')
+ foreach($row in $list.bots){
+    Assert-ListingComplete $row
+    if($row.name -isnot [string] -or !($row.name.Trim())){throw '机器人清单不完整，请先核对。'}
+ }
+ $bots=@($list.bots|Where-Object {$_.name -is [string] -and ($_.name -ceq '电商负责人' -or $_.name -ceq '自动上架 · 总负责人')})
  if($bots.Count -ne 1 -or $bots[0].paused -ne $false -or !$bots[0].id -or
     $bots[0].specialty -cnotlike '*AI 自动上架*AGENTS.md*'){
-    throw '请核对「自动上架 · 总负责人」的名称和身份栏，保持机器人启用。已有同名机器人不要再建。'
+    throw '请核对「电商负责人」或旧名「自动上架 · 总负责人」的身份和启用状态。必须唯一，重名或两者并存请先核对，不要再建。'
  }
- return $bots[0].id
+ $id=$bots[0].id
+ if($id -isnot [string] -or $id -cnotmatch '^[0-9a-f-]{36}$' -or $bots[0].paused -isnot [bool] -or
+    @($list.bots|Where-Object {$_.id -ceq $id}).Count -ne 1 -or
+    ($listingBotChoice.Id -and $listingBotChoice.Id -cne $id)){throw '未能核实同一台电脑上的原机器人，请停止并核对。'}
+ $listingBotChoice.Id=$id
+ $listingBotChoice.Name=$bots[0].name
+ return $id
 }
 function Get-ListingBinding {
- $state=Read-ListingOrca @('bot','tools','--bot','自动上架 · 总负责人')
+ $null=Get-ListingBot
+ $state=Read-ListingOrca @('bot','tools','--bot',$listingBotChoice.Name)
+ if(($state.PSObject.Properties.Name -contains 'botId') -and $state.botId -cne $listingBotChoice.Id){
+    throw '项目绑定回执与原机器人不符，请核对原主聊天。'
+ }
  if(!($state.PSObject.Properties.Name -contains 'hostMcpWorkspaceKey')){return ''}
  return [string]$state.hostMcpWorkspaceKey
 }
@@ -184,17 +222,17 @@ function Get-ListingProject([string]$Path) {
     throw '无法确认唯一的 AI自动上架 项目。请检查是否已有同名目录。'
  }
  $w=(Read-ListingOrca @('worktree','show','--worktree',('path:'+$Path))).worktree
- if(!$w.id -or $w.isArchived -ne $false -or $w.path -ne $Path -or $w.repoId -cne $hits[0].id){throw '上架项目路径或状态不匹配。请让负责人核对。'}
+ if(!$w.id -or $w.isArchived -ne $false -or $w.path -ne $Path -or $w.repoId -cne $hits[0].id){throw '上架项目路径或状态不匹配。请让公司主负责人核对。'}
  return [string]$w.repoId
 }
 function Confirm-ListingBinding([string]$Path,[string]$Bot,[string]$Project) {
  if((Get-ListingBot) -cne $Bot -or (Get-ListingProject $Path) -cne $Project -or
-    (Get-ListingBinding) -cne $Project){throw '总负责人或绑定项目已改变，请核对原机器人与 AI自动上架 的绑定。'}
+    (Get-ListingBinding) -cne $Project){throw '机器人或绑定项目已改变，请核对原机器人与 AI自动上架 的绑定。'}
 }
 function Enter-ListingBotProject {
  $bot=Get-ListingBot
  $all=(Read-ListingOrca @('repo','list')).repos
- if($null -eq $all){throw '无法核对本机项目。请让公司负责人检查 Orca。'}
+ if($null -eq $all){throw '无法核对本机项目。请让公司主负责人检查 Orca。'}
  $key=Get-ListingBinding
  if($key){
     $linked=@($all|Where-Object {$_.id -ceq $key})
@@ -216,14 +254,14 @@ function Enter-ListingBotProject {
    if($currentKey -cne $project){
       if($key -or $currentKey){throw '原机器人绑定发生变化，请重新核实，保留原项目。'}
       Write-Host ('上架项目已添加到 Orca，位置为 '+$path)
-      Write-Host '等待绑定。设置 → 搜索「自动上架」→ 选 Bots 下的「自动上架 · 总负责人」→ 绑定项目 → AI自动上架。选好后自动继续。'
+      Write-Host '等待绑定。设置 → Bots → 选刚核对的原机器人 → 项目 → 绑定项目 → AI自动上架。选好后自动继续。'
       $until=[DateTime]::UtcNow.AddMinutes(15)
       do {
         Start-Sleep -Seconds 8
         $new=Get-ListingBinding
         if($new -ceq $project){break}
         if($new -and $new -cne $key){throw '检测到其他绑定，未访问该项目。请核对选择。'}
-        if([DateTime]::UtcNow -ge $until){throw '还没有确认绑定。选好 AI自动上架 后，在原总负责人 Bot 主聊天重发「第一次安装指令」全文。'}
+        if([DateTime]::UtcNow -ge $until){throw '还没有确认绑定。选好 AI自动上架 后，在原主聊天重发「第一次安装指令」全文。'}
       }while($true)
    }
    Confirm-ListingBinding $path $bot $project
@@ -244,6 +282,21 @@ try {
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
+function Save-ListingGitHubAsset([string]$Url,[string]$File) {
+    # 未登录也能取公开发行附件。固定仓库与版本，不读取令牌或跟随元数据中的任意地址。
+    if($Url -cnotmatch '^https://github\.com/(cli/cli|git-for-windows/git)/releases/download/([a-zA-Z0-9.-]+)/([a-zA-Z0-9_.-]+\.zip)$'){
+        throw '安装工具的官方来源不符。'
+    }
+    $base='https://api.github.com/repos/'+$Matches[1]+'/releases/'
+    $tag=$Matches[2];$name=$Matches[3]
+    $release=Invoke-RestMethod -UseBasicParsing -Uri ($base+'tags/'+$tag) -Headers @{Accept='application/vnd.github+json'} -TimeoutSec 20 -MaximumRedirection 0 -ErrorAction Stop
+    $found=@($release.assets|Where-Object {$_.name -ceq $name})
+    if($release.tag_name -cne $tag -or $found.Count -ne 1 -or [string]$found[0].id -cnotmatch '^[1-9][0-9]{0,17}$' -or $found[0].state -cne 'uploaded'){
+        throw '未能唯一核对指定版本的官方附件。'
+    }
+    # 资产接口有时会转到 GitHub 官方附件存储。调用方仍须比对锁定的压缩包和程序 SHA-256。
+    Invoke-WebRequest -UseBasicParsing -Uri ($base+'assets/'+$found[0].id) -Headers @{Accept='application/octet-stream'} -OutFile $File -TimeoutSec 120 -ErrorAction Stop
+}
  $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12))
  $gh=Join-Path $homeGh 'bin/gh.exe'
  if(!(Test-Path -LiteralPath $gh -PathType Leaf) -or (Get-FileHash -LiteralPath $gh).Hash -ne $appHash){
@@ -253,7 +306,8 @@ try {
     if(!(Test-Path -LiteralPath $zip) -or (Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){
        for($try=1;$try -le 3;$try++){
          try{
-            Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' -OutFile $zip -TimeoutSec 160
+            if($try -eq 2){Save-ListingGitHubAsset 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' $zip}
+            else{Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' -OutFile $zip -TimeoutSec $(if($try -eq 1){25}else{160})}
             if((Get-FileHash -LiteralPath $zip).Hash -eq $zipHash){break}
          }catch{if($try -eq 3){throw 'GitHub 工具下载中断。请检查网络后重发原指令。'}}
          Start-Sleep -Seconds 2
@@ -334,7 +388,7 @@ try {
        throw 'GitHub 访问状态未核实。请检查网络后重试，无需重复申请。'
     }
     $flags=($meta -join '') -replace '\s',''
-    if($flags -ceq '[true,true,false]'){throw '当前账号只有读取权限。请负责人核对本项目写权限，无需重复申请。'}
+    if($flags -ceq '[true,true,false]'){throw '当前账号只有读取权限。请公司主负责人核对本项目写权限，无需重复申请。'}
     if($flags -cne '[true,true,true]'){throw '公司私有仓库及读写权限未核实。已停止。'}
  }
  function Find-InstallSource {
@@ -354,7 +408,7 @@ try {
        if($names.Count -lt $limit){return}
        $limit+=200
     }while($limit -le 10000)
-    throw '可见项目太多，暂时无法确定公司的安装来源。请让公司负责人核查。'
+    throw '可见项目太多，暂时无法确定公司的安装来源。请让公司主负责人核查。'
  }
  function Confirm-ListingSignedInAccount([string]$Identity) {
     $name=$Identity.Split('/')[1]
@@ -429,16 +483,18 @@ try {
  }
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-InstallAccess $repo
- $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
+ $listingPublicTip=& $gh api --hostname github.com "repos/$repo/git/ref/heads/main" --jq .object.sha
+ if($LASTEXITCODE -ne 0 -or $listingPublicTip -isnot [string] -or $listingPublicTip -cnotmatch '^[a-f0-9]{40}$'){throw '公司 main 版本尚未核实。'}
+ $b64=& $gh api --hostname github.com "repos/$repo/readme?ref=$listingPublicTip" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '3997ad30003e856574243ad362d85406a90efe475babcd877b7712fb9ed7b7f7'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'beb53e8a5efa530db039f52907440b10c9b37eae6c09c278063b21830a748045'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
- if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
+ if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=23;EntryHash='beb53e8a5efa530db039f52907440b10c9b37eae6c09c278063b21830a748045'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
