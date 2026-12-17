@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装 AI 自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v23
+# AI 自动上架 · Orca 安装指引 · v24
 
 ## 安装与接续
 
@@ -488,13 +488,13 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  $b64=& $gh api --hostname github.com "repos/$repo/readme?ref=$listingPublicTip" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne 'beb53e8a5efa530db039f52907440b10c9b37eae6c09c278063b21830a748045'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'ed6a921539c158211f0e499b4edad6bee87ab2b0c1767eca6ea1bbca8e8fc694'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=23;EntryHash='beb53e8a5efa530db039f52907440b10c9b37eae6c09c278063b21830a748045'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=24;EntryHash='ed6a921539c158211f0e499b4edad6bee87ab2b0c1767eca6ea1bbca8e8fc694'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
