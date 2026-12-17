@@ -16,13 +16,13 @@ description: 仅在员工或公司主负责人明确要求在本机安装 AI 自
 
 ## 需要我
 
-- 本人确需操作时，在原主聊天列明下一步、点哪里、用谁的账号和缺权限找谁。仅由已核实的原 Bot 在确有权限时用 listing_needs_you 更新首页「需要你做什么」，同一事项更新原条。不冒充 Bot，不把内部命令发进聊天。不向员工展示内部分工、模型渠道、账号清单或审批入口。未回读不报送达，等待下载或同步无需本人操作。
+- 本人确需操作时，在原主聊天列明下一步、点哪里、用谁的账号和缺权限找谁。后台在已核实的原 Bot 内更新首页「需要你做什么」，同一事项更新原条。有人询问时才用 listing_needs_you 只读核对，勿在聊天触发投递、催发或代点允许。不冒充 Bot，不把内部命令发进聊天。不向员工展示内部分工、模型渠道、账号清单或审批入口。未回读不报送达，等待下载或同步无需本人操作。
 - 登录、解密和确认只在官方窗口或对应私密页进行。只连原知识库。管理事项只交经身份核验的 GitHub 主负责人。不索取、转述或记录口令、密码、验证码、密钥或账号清单。首页答复不代替本人审批或签署。
 - 完整的员工入组申请只交经核实的 GitHub 主负责人，在本人主聊天按项目 AGENTS.md 处理。不转述、不重复发邀请、不入库。
 
 ## 日常使用
 
-重启按关联项目 AGENTS.md 和签发版本核对原进度，不重装、不重派。[公开技能表](https://github.com/NDZDY106/listing-agent-start#技能表)只显示员工技能。收到「技能表」调用 listing_shortcuts，只展示本次返回。管理项仅限 GitHub 主负责人经身份核验后在本人主聊天查看，不能凭口头声明或仓库写权限推断。
+重启按关联项目 AGENTS.md 和签发版本核对原进度，不重装、不重派。[公开技能表](https://github.com/NDZDY106/listing-agent-start#技能表)只显示员工技能。收到「技能表」调用 listing_shortcuts，按本次结果完整展示，逐行保留分组、总数和编号。管理项仅限 GitHub 主负责人经身份核验后在本人主聊天查看，不能凭口头声明或仓库写权限推断。
 
 一次只处理一个完整编号。先用 listing_shortcuts 核对本人范围。返回的工具是 listing_business 时，首次只传 code，续答只问本次缺项。本人明确选定已有原件后才用 listing_store_import，不向用户索要工具参数或文件路径。交接不算执行，核对文件不算实时查询。只向用户说操作和结果，不展示内部参数。主动上报收支另用 listing_finance_receipt 的 report 核对本人原句，不传正文。员工只能查询自己的上报，只有 GitHub 主负责人能核对公司账。按原工作单核对经办人、店铺、选品、货源、费用、最终版本和回执。编号不授权付费或上架。
 
@@ -446,6 +446,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  }
  if(!$repo){
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
+    Confirm-InstallIdentity $listingPublicIdentity
     if($next -eq 'request'){
     $note="请邀请我加入自动上架团队。"+[Environment]::NewLine+"GitHub 用户名："+$login
     try{
