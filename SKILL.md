@@ -1,18 +1,20 @@
 ---
 name: listing-agent-start
-description: 仅在员工或公司主负责人已安装并打开 Orca、明确要求在本机安装或重新接手 AI 自动上架时使用。不代审批或登录，不充值、不提交商品。
+description: 仅在员工或公司主负责人已安装并打开 Orca，明确要求本机首次安装或接续未完成的安装时使用。不代登录、审批、充值或提交商品。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v21
+# AI 自动上架 · Orca 安装指引 · v22
 
 ## 给 Orca 助手的操作说明
 
-1. 只在本机 Windows 的「自动上架 · 总负责人」Bot 主聊天，本人明确要求安装时执行。无需另一位助手。不得把机器人自带目录当作上架项目。
-2. 在本机运行下面唯一的 PowerShell 代码块，保持 UTF-8，及时转述需要本人操作的提示。用终端分段读取进展，保持同一进程。不要要求用户另发“检查”或粘贴代码。首次自动选剩余空间最大的可写本地硬盘。发现登记过的项目复用原目录，禁止覆盖异名、同名冲突或其他业务资料。
-3. 如出现「等待绑定」，只在 Orca 官方计算机控制可用、目标和位置唯一时，读取当前界面，打开设置，搜索「自动上架」，选择 Bots 中的「自动上架 · 总负责人」。只在「绑定项目」为空时选刚登记的 AI自动上架。不要改权限、切换其他绑定、操作其他项目或编辑 Orca 内部配置。若不能操作，立刻把这个点选路径告诉本人。安装程序会自动回读，等约 15 分钟。绑定不符不得继续。
-4. 提示所有人用本人 GitHub 登录。已识别的公司主负责人沿用原审批口令，员工不设置审批口令。仅首次未申请时，让员工将两行原文私发公司主负责人。自动复制失败，请员工从本机终端复制，不在聊天中复述。已申请请等待。公司主负责人直接粘贴给自己的总负责人 Bot 核对，批准发出邀请后，员工用申请账号在[通知](https://github.com/notifications)或邮件点接受。等待超时后按提示完成操作，回到原总负责人 Bot 主聊天重新发送安装页的「第一次安装指令」全文，复用原项目，不重复申请。已有完整权限跳过。密码、验证码、口令和密钥只在官网或专用页面输入。
-5. 根据回执分别报告本机安装、连通检查、未决事项。本机安装完毕时主动通知。待办只说下一步、用谁的账号、找谁，不报内部服务商、账号清单或密钥。必须消耗额度的首次最小测试只走公司程序，禁止助手自行调用、重试、充值、购物或上架。
-6. 日常按关联项目的 AGENTS.md 和[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)工作。公司主负责人单条粘贴完整两行入组申请时，先于回复调用 listing_review_window(section="join", from_chat=true)。不传申请正文，不回显，不入库，不代签。同一申请不重复提交。工作经验和问题主动交管家。员工正常使用公司授权额度，超范围、到期或不足由系统上报给主负责人，员工不用转告。新增商品由实际经办人核对选品、来源和最终版本。公司主负责人也可以经办。
+1. 仅在本机 Windows 的「自动上架 · 总负责人」Bot 主聊天执行。员工和公司主负责人使用同一条指令。正常重启回原主聊天查项目和进度，不重装、不重建机器人、不重派原任务。
+2. 运行下方唯一的 PowerShell 代码块，保持 UTF-8，在同一进程分段读取进展。用简短中文及时提示本人点哪里、用谁的账号、缺项找谁。不要让用户粘贴代码或另发检查指令。先查原项目，没有时自动按剩余空间从大到小选可写本地硬盘。不得使用机器人自带目录，不覆盖冲突目录或其他资料。
+3. 出现「等待绑定」时，仅在 Orca 官方计算机控制可用且目标和位置唯一时读取当前界面。设置 → 搜索「自动上架」→ Bots 下的「自动上架 · 总负责人」→ 绑定项目。只在空白时选刚登记的 AI自动上架。不能操作就立即把点选路径告诉本人。程序自动回读约 15 分钟。绑定不符就停，不改权限、不换绑、不操作其他项目、不编辑 Orca 内部配置。
+4. 员工用个人 GitHub，主负责人用公司指定的 GitHub。已有登录时，提示本人核对本机显示的用户名，由本人决定是否继续，账号不符就停。不代点或改用其他账号。本人装机已有项目读写权限时跳过申请和邀请。员工首次申请先核对第二行用户名，再将原两行私发公司主负责人。复制失败从本机提示复制。已申请等待，已有邀请用申请账号在 [GitHub 通知](https://github.com/notifications)或邮件接受。超时先完成绑定或接受邀请，再回原主聊天重发安装页「第一次安装指令」全文，保留原目录和账号，不重复申请。
+5. 仅公司初次启用时由主负责人在原管理机设置审批口令。换机沿用原口令，员工无需设置。登录只用官网或官方窗口，口令和密钥只填对应私密页。不得索取或转述密码、验证码、密钥、账号清单、内部服务商或终端原文。
+6. 在原主聊天主动报告本机依赖、当前账号日常经办资格和每项业务待办。按回执区分配置存在、模型可见、登录、授权和实测，未核实的逐项说明。旧业务签署只影响列明的操作，不阻断员工安装。先免费检查。仅公司程序核实授权、额度、最低用量及无需另付现金后才可做一次最小测试。本版未接通首次安装自动计费测试，未取得回执应列为未实测。失败不重扣，结果不明先核账。助手不得自行试扣、重试、充值、购买或上架。
+7. 日常按关联项目的 AGENTS.md 和[当前技能表](https://github.com/NDZDY106/listing-agent-start#技能表)工作。公司主负责人单独粘贴完整两行入组申请时，先于回复调用 listing_review_window(section="join", from_chat=true)。只预填，不传申请正文、不回显、不入库、不代签。已开确认页但未预填时引导本人在页内粘贴。重复请回原页，申请过期就单独重贴原两行。页面加载失败先核对 GitHub 身份和原项目连接。由本人核对员工和账号并批准邀请，结果不明查原邀请，不重复提交。
+8. 员工和公司主负责人均可经办本人批次。授权范围内自动使用公司已有额度。超范围、额度不足、到期、续费或另购由系统排队提醒公司主负责人处理，员工不用转告。新增商品由经办人核对选品、货源和最终版本，分开报告确认、提交、平台受理和生效。工作经验和问题交记忆管家。
 
 ~~~powershell
 & {
@@ -47,15 +49,20 @@ function Confirm-ListingWindows {
 Confirm-ListingWindows
 function Confirm-ListingOrca {
  $session=[Diagnostics.Process]::GetCurrentProcess().SessionId
+ $expected=Join-Path $env:LOCALAPPDATA 'Programs\orca\Orca.exe'
+ $elsewhere=$false
  $apps=Get-Process -Name 'Orca' -ErrorAction SilentlyContinue
  foreach($p in $apps){
    try{
      if($p.SessionId -ne $session -or !$p.Path){continue}
+     if($p.Path -ine $expected){$elsewhere=$true;continue}
      $folder=Split-Path -Parent $p.Path
      if((Test-Path -LiteralPath (Join-Path $folder 'resources\bin\orca.exe') -PathType Leaf) -and (Test-Path -LiteralPath $p.Path -PathType Leaf)){return}
    }catch{continue}
  }
- throw '先安装并打开 Orca，再在 Orca 本机助手中发送安装指令。官方下载 https://orca.dev/download'
+ if($elsewhere){throw 'Orca 已打开，但安装位置与公司配置不符。请让公司 IT 核对当前 Windows 用户的默认安装位置，保留原项目和聊天。'}
+ if(Test-Path -LiteralPath $expected -PathType Leaf){throw '请打开当前 Windows 用户默认安装的 Orca。若已经打开，请让公司 IT 核对 Orca 是否安装完整。'}
+ throw '先安装并打开 Orca，再在总负责人 Bot 主聊天发送安装指令。官方下载 https://orca.dev/download'
 }
 Confirm-ListingOrca
  Write-Host '正在为总负责人核对本机项目。'
@@ -92,7 +99,7 @@ function Get-ListingFolder {
 }
 function Read-ListingOrca([string[]]$Words) {
  $cli=Join-Path $env:LOCALAPPDATA 'Programs\orca\resources\bin\orca.exe'
- if(!(Test-Path -LiteralPath $cli -PathType Leaf)){throw '请用本机 Windows 的 Orca 打开总负责人主聊天。'}
+ if(!(Test-Path -LiteralPath $cli -PathType Leaf)){throw '请让公司 IT 核对 Orca 在当前 Windows 用户默认位置的安装是否完整。'}
  try{
    $raw=& $cli @Words --environment local --json 2>$null
    if($LASTEXITCODE -ne 0){throw 'cli'}
@@ -129,8 +136,27 @@ function Select-ListingPath($Repos) {
    $p=Join-Path $d.Name 'AI自动上架'
    try{
       if($d.AvailableFreeSpace -le 0){continue}
-      $null=[IO.Directory]::CreateDirectory($p)
-   }catch{continue}
+      $created=New-Item -ItemType Directory -Path $p -ErrorAction Stop
+   }catch{
+      if(Test-Path -LiteralPath $p -ErrorAction SilentlyContinue){throw '项目位置在安装时发生变化，已保留原目录。请核实后从原主聊天继续。'}
+      continue
+   }
+   if(!$created -or $created.FullName -ne $p -or ($created.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw '新目录未通过核对。请联系公司 IT 检查硬盘和项目位置。'}
+   try{
+      Push-Location -LiteralPath $p -ErrorAction Stop
+      try{$checked=Get-ListingFolder}finally{Pop-Location}
+      if($checked.Path -ne $p -or $checked.Installed -or $checked.Stage){throw 'new_directory_changed'}
+   }catch{
+      try{
+         $current=Get-Item -LiteralPath $p -Force -ErrorAction Stop
+         if(!$current.PSIsContainer -or $current.FullName -ne $created.FullName -or $current.CreationTimeUtc -ne $created.CreationTimeUtc -or
+            $current.Name -cne 'AI自动上架' -or $current.Parent.FullName -ne $d.Name -or
+            ($current.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'new_directory_changed'}
+         # 仅可撤销本次刚建立且仍为空的目录。不递归，出现任何文件都保留。
+         [IO.Directory]::Delete($current.FullName,$false)
+      }catch{throw '新目录无法写入或已出现其他内容。已保留现场，请让公司 IT 核对目录权限后在原主聊天继续。'}
+      continue
+   }
    if($d.AvailableFreeSpace -lt 20GB){Write-Host '可用空间不足建议值 20 GB，请留意本机剩余空间。'}
    return $p
  }
@@ -233,7 +259,7 @@ try {
          Start-Sleep -Seconds 2
        }
     }
-    if((Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){throw 'GitHub 工具下载不完整。请检查网络后重新接手。'}
+    if((Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){throw 'GitHub 工具下载不完整。请检查网络后在原主聊天重发安装指令。'}
     if(Test-Path -LiteralPath $homeGh){
        $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12)+'-'+[guid]::NewGuid().ToString('N'))
        $gh=Join-Path $homeGh 'bin/gh.exe'
@@ -330,9 +356,25 @@ try {
     }while($limit -le 10000)
     throw '可见项目太多，暂时无法确定公司的安装来源。请让公司负责人核查。'
  }
+ function Confirm-ListingSignedInAccount([string]$Identity) {
+    $name=$Identity.Split('/')[1]
+    if(!$name){throw '未核实当前登录，请保留原目录重试。'}
+    try {
+       Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
+       $prompt="本机 GitHub 已登录 @$name。`n`n员工使用自己的账号，公司主负责人使用公司指定的账号。`n要用这个账号接入 AI 自动上架吗？`n`n账号不对请选「否」，联系公司主负责人核对本机登录。"
+       $answer=[System.Windows.Forms.MessageBox]::Show($prompt,'AI 自动上架 · 核对已有的 GitHub 登录',
+          [System.Windows.Forms.MessageBoxButtons]::YesNo,[System.Windows.Forms.MessageBoxIcon]::Question,
+          [System.Windows.Forms.MessageBoxDefaultButton]::Button2)
+    } catch {throw '未打开 GitHub 账号核对提示。请在这台电脑的 Orca 原主聊天重发安装指令。'}
+    if($answer -ne [System.Windows.Forms.DialogResult]::Yes){
+       throw '已停止使用当前登录，未申请或切换账号。请在本机核对 GitHub CLI 登录后，回原主聊天重发第一次安装指令全文。'
+    }
+    Confirm-InstallIdentity $Identity
+ }
  $listingPublicIdentity=Get-LoginForInstall
+ if($listingPublicIdentity){Confirm-ListingSignedInAccount $listingPublicIdentity}
  if(!$listingPublicIdentity){
-    Write-Host '请在 GitHub 官网登录你自己的账号。密码、验证码只在官方页面输入。'
+    Write-Host '请在 GitHub 官网登录。员工用个人账号，公司主负责人用公司指定的账号。密码、验证码只在官方页面输入。'
     $step=Start-Process -FilePath $gh -ArgumentList @('auth','login','--hostname','github.com','--web','--git-protocol','https') -Wait -PassThru
     if($step.ExitCode -ne 0){throw 'GitHub 登录未完成。'}
     $listingPublicIdentity=Get-LoginForInstall
@@ -354,15 +396,15 @@ try {
     $note="请邀请我加入自动上架团队。"+[Environment]::NewLine+"GitHub 用户名："+$login
     try{
        Set-Clipboard -Value $note -ErrorAction Stop
-       Write-Host '申请已复制。仅首次未申请时私发给公司主负责人，已发过请等待。'
+       Write-Host '申请已复制。已发过请等待。首次申请请核对第二行用户名，再将两行原样私发给公司主负责人。'
     }catch{
-       Write-Host '未能自动复制。仅首次未申请时将下面两行私发给公司主负责人。'
+       Write-Host '未能自动复制。已发过请等待。首次申请请核对第二行用户名，再复制下面两行私发给公司主负责人。'
        Write-Host $note
     }
     }else{
-       Write-Host '已有本项目邀请，请本人接受，不要重复申请。'
+       Write-Host '已有本项目邀请，请用申请账号接受，不要重复申请。'
     }
-    Write-Host '请用同一账号在 GitHub 通知或邀请邮件里点 Accept invitation。我会自动复查约 15 分钟。'
+    Write-Host '收到邀请后，请用申请账号在 GitHub 通知或邀请邮件里点 Accept invitation（接受邀请）。程序自动复查约 15 分钟。'
     try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
     $until=[DateTime]::UtcNow.AddMinutes(15)
     $interrupted=$false
@@ -383,14 +425,14 @@ try {
        }
     }
     if(!$repo -and $interrupted){throw '网络恢复后重发原安装指令，我会重新检查权限。'}
-    if(!$repo){throw '还未收到访问权。接受邀请后请重新发一次安装指令。'}
+    if(!$repo){throw '尚未确认访问权限。接受邀请后请回原主聊天重发「第一次安装指令」全文，无需重复申请。'}
  }
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-InstallAccess $repo
  $b64=& $gh api --hostname github.com "repos/$repo/readme" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '5694b833034f40a1a129fb61163af5dab0c1f25bced59e51236539ee2735f455'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '3997ad30003e856574243ad362d85406a90efe475babcd877b7712fb9ed7b7f7'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系负责人。'}
