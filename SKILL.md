@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装 AI 自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI 自动上架 · Orca 安装指引 · v24
+# AI 自动上架 · Orca 安装指引 · v25
 
 ## 安装与接续
 
@@ -22,7 +22,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装 AI 自
 
 ## 日常使用
 
-重启按关联项目 AGENTS.md 和签发版本核对原进度，不重装、不重派。[公开技能表](https://github.com/NDZDY106/listing-agent-start#技能表)只显示员工技能。收到「技能表」调用 listing_shortcuts，按本次结果完整展示，逐行保留分组、总数和编号。管理项仅限 GitHub 主负责人经身份核验后在本人主聊天查看，不能凭口头声明或仓库写权限推断。
+重启按关联项目 AGENTS.md 和签发版本核对原进度，不重装、不重派。[公开技能表](https://github.com/NDZDY106/listing-agent-start#技能表)只显示员工技能。收到「技能表」只调用一次 listing_shortcuts，不传参数。按本次已核验范围完整展示，逐行保留分组、总数和编号。不另查收件箱或根据是否已解锁审批删项。管理项仅限 GitHub 主负责人经身份核验后在本人主聊天查看，不能凭口头声明或仓库写权限推断。
 
 一次只处理一个完整编号。先用 listing_shortcuts 核对本人范围。返回的工具是 listing_business 时，首次只传 code，续答只问本次缺项。本人明确选定已有原件后才用 listing_store_import，不向用户索要工具参数或文件路径。交接不算执行，核对文件不算实时查询。只向用户说操作和结果，不展示内部参数。主动上报收支另用 listing_finance_receipt 的 report 核对本人原句，不传正文。员工只能查询自己的上报，只有 GitHub 主负责人能核对公司账。按原工作单核对经办人、店铺、选品、货源、费用、最终版本和回执。编号不授权付费或上架。
 
@@ -362,7 +362,10 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
           $hits++
           if($hits -gt 1 -or $row[1] -isnot [bool] -or !$row[1] -or
              ([string]$row[2]+'/'+$row[3]) -ne $Identity -or $row[4] -ne $row[0].Split('/')[0] -or
-             $row[5] -notin @('write','push') -or $row[6] -or [string]$row[7] -notmatch '^[1-9][0-9]{0,18}$'){throw $unknown}
+             ($row[2] -isnot [int] -and $row[2] -isnot [long]) -or $row[3] -isnot [string] -or $row[4] -isnot [string] -or
+             $row[5] -isnot [string] -or $row[5] -cnotin @('write','push') -or
+             ($null -ne $row[6] -and ($row[6] -isnot [bool] -or $row[6])) -or
+             ($row[7] -isnot [int] -and $row[7] -isnot [long]) -or [string]$row[7] -notmatch '^[1-9][0-9]{0,18}$'){throw $unknown}
        }
        if($data.rows.Count -lt 100){return ($hits -eq 1)}
     }
@@ -489,13 +492,13 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  $b64=& $gh api --hostname github.com "repos/$repo/readme?ref=$listingPublicTip" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne 'ed6a921539c158211f0e499b4edad6bee87ab2b0c1767eca6ea1bbca8e8fc694'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '991ff2c60a0b06f78daf2e2ff7a59d415b8d3bad33f956ff54eda21a00c061ea'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=24;EntryHash='ed6a921539c158211f0e499b4edad6bee87ab2b0c1767eca6ea1bbca8e8fc694'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=25;EntryHash='991ff2c60a0b06f78daf2e2ff7a59d415b8d3bad33f956ff54eda21a00c061ea'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
