@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装 AI自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI自动上架 · Orca 安装指引 · v27
+# AI自动上架 · Orca 安装指引 · v28
 
 ## 安装与接续
 
@@ -52,6 +52,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装 AI自�
 - **选品**　先选「1 自动选品」或「2 手动提交商品链接」。自动再问数量和要求。手动只贴一条单件商品的公开 HTTPS 详情长链接，无需安装插件。勿发短链、后台地址或含私密参数的链接。未知链接不自动打开。能识别链接不代表支持查新，不保证所有平台都可读取。缺依据时核对原站同款资料。
 - **登录后续办**　页面要求登录时只暂停此款，本人去对应平台官方页面登录，不发账号或会话凭据。回原主聊天说“继续”，在原单核对同一平台、同一站点、同一卖家、同一款和规格。仅按提示重贴原链接。登录不能补足授权或额度。各平台字段、计价和规格分开核对，缺项说明原因，不跳过、不代填。
 - **程序更新**　已核实的员工和主负责人在电商负责人原主聊天查「技能表」。未列该项先核对本人权限和本机版本。旧版无此入口时请主负责人核对原安装流程，勿照抄编号。本人要更新时单独发该编号一次。只查表不会更新。版本兼容无需替换，忙碌时按回执处理。登记不代表安装成功，自首次登记起五分钟有效。让原工具连接正常结束，空闲复核后重连查实际加载版本。中断、过期或缺回执先查原单，不重复发起。
+- **自动清理**　安装成功后核对本项目的安装缓存。升级完成后保留上一可恢复版本，清理已核实的旧副本。无需手动删除项目文件。
 
 工作问题、纠错和经验先按本项目 AGENTS.md 进行专项分流，早于普通检索和收集。只传脱敏问题类型，不传原信、链接、店名、账号、附件或登录信息。工具缺失、未核实或依据不齐即暂停，不能改走普通收集。遵守返回的强制路径。原文只限专项授权范围，其他人只读获准的签发总结。GitHub 主负责人复核批准前不得签发或分发。通知、分流结果和首页回复均不授权。
 
@@ -525,7 +526,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=27;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=28;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
