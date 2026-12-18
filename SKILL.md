@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装 AI自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI自动上架 · Orca 安装指引 · v26
+# AI自动上架 · Orca 安装指引 · v27
 
 ## 安装与接续
 
@@ -525,7 +525,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=26;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=27;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
