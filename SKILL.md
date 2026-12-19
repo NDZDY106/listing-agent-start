@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v31
+# 电商项目 · Orca 安装指引 · v32
 
 ## 安装与接续
 
@@ -20,7 +20,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 ### 使用官方账号前
 
-- **首次设置**　在本机私密页选择「项目默认线路」，选择代理类型并填写主机与端口。SSH 另填用户名，使用 Windows 已信任的主机和已配置的密钥。请勿在聊天中发送登录信息、线路或截图。
+- **首次设置**　在本机私密页选择「项目默认线路」，选择代理类型并填写主机与端口。HTTP、HTTPS、SOCKS5 的代理账号和密码选填。需要认证时两项一起填，免认证时两项都留空。HTTP 和 SOCKS5 请使用可信网络。SSH 另填用户名，使用 Windows 已信任的主机和已配置的密钥。请勿在聊天中发送登录信息、线路或截图。
 - **检查代理**　点「检查代理」核对连接和出口 IP，再点「保存选择」。检查不会切换线路。更改输入后请重新检查。已有配置可直接点「检查已存代理」。
 - **断网或改线**　双击 **电商项目** 原安装文件夹里的 **网络设置**。聊天可用时，也可给电商负责人发「网络设置」。断网可打开入口，恢复联网后点「重新核对」。未核实本人和项目，不修改原设置。
 - **重启和换助手**　本人在原机使用原项目和原机器人，可沿用新版保存或迁移成功的指定线路。旧版升级前换过会话或助手，核实身份和原项目后仍显示「待选择」时，请重选指定线路并逐岗核对。线路不可用时暂停相关任务，保留进度，不自动切回本机。本人更改项目指定线路后，本项目旧的本机例外停用，其他单独指定的线路保留。
@@ -572,7 +572,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=31;EntryHash='4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=32;EntryHash='4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
