@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v36
+# 电商项目 · Orca 安装指引 · v37
 
 ## 安装与接续
 
@@ -65,7 +65,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 - **选品**　先选「1 自动选品」或「2 手动提交商品链接」。自动再问数量和要求。手动只贴一条单件商品的公开 HTTPS 详情长链接，无需安装插件。勿发短链、后台地址或含私密参数的链接。未知链接不自动打开。能识别链接不代表支持查新，不保证所有平台都可读取。缺依据时核对原站同款资料。
 - **登录后续办**　页面要求登录时只暂停此款，本人去对应平台官方页面登录，不发账号或会话凭据。回原主聊天说“继续”，在原单核对同一平台、同一站点、同一卖家、同一款和规格。仅按提示重贴原链接。登录不能补足授权或额度。各平台字段、计价和规格分开核对，缺项说明原因，不跳过、不代填。
-- **程序更新**　已核实的员工和主负责人在电商负责人原主聊天查「技能表」。未列该项先核对本人权限和本机版本。旧版无此入口时请主负责人核对原安装流程，勿照抄编号。本人要更新时单独发该编号一次。只查表不会更新。版本兼容无需替换，忙碌时按回执处理。登记不代表安装成功，自首次登记起五分钟有效。让原工具连接正常结束，空闲复核后重连查实际加载版本。中断、过期或缺回执先查原单，不重复发起。
+- **程序更新**　员工和主负责人在原主聊天发「技能表」，按表中「程序更新」的编号发一次。查表不会更新。未列出时先核对权限和本机版本。若提示「需要完整启动」，留在原聊天确认，由电商负责人核对接收状态和在途任务，空闲后从原目录接续。不要重装。已登记的请求五分钟内有效。中断或超时先查原单，重连后核对实际版本。
 - **自动清理**　安装成功后核对本项目的安装缓存。升级完成后保留上一可恢复版本，清理已核实的旧副本。无需手动删除项目文件。
 
 工作问题、纠错和经验先按本项目 AGENTS.md 进行专项分流，早于普通检索和收集。只传脱敏问题类型，不传原信、链接、店名、账号、附件或登录信息。工具缺失、未核实或依据不齐即暂停，不能改走普通收集。遵守返回的强制路径。原文只限专项授权范围，其他人只读获准的签发总结。GitHub 主负责人复核批准前不得签发或分发。通知、分流结果和首页回复均不授权。
@@ -125,6 +125,27 @@ function Confirm-ListingOrca {
 }
 Confirm-ListingOrca
  Write-Host '正在核对本机的电商项目。'
+function Confirm-ListingRecoveryZip([string]$Root,[string]$Hash,[bool]$Required){
+ # 不把未知缓存当作下载目标。中断接续只读原有、可核对的工具原包。
+ if($Root -cnotmatch '\A[A-Za-z]:\\.+\\ListingFirstAccess\z' -or [IO.Path]::GetFullPath($Root) -cne $Root -or
+    $Hash -cnotmatch '\A[a-f0-9]{64}\z'){throw '未能核对本机原缓存位置。'}
+ $here=[IO.Path]::GetPathRoot($Root)
+ foreach($step in $Root.Substring($here.Length).Split('\')){
+   $here=Join-Path $here $step
+   if(![IO.Directory]::Exists($here)){
+     if(!$Required -and $here -ceq $Root -and ![IO.Directory]::GetFileSystemEntries([IO.Path]::GetDirectoryName($Root),'ListingFirstAccess').Length){return}
+     throw '未能核实原缓存目录，已保留现场。'
+   }
+   if([IO.File]::GetAttributes($here) -band [IO.FileAttributes]::ReparsePoint){throw '请使用本机普通缓存目录。'}
+ }
+ $name=$Hash+'.zip'
+ $items=[IO.Directory]::GetFileSystemEntries($Root,$name)
+ if(!$items.Length -and !$Required){return}
+ if($items.Length -ne 1 -or [IO.Path]::GetFileName($items[0]) -cne $name){throw '缺少锁定的便携工具原包。请保留原项目与缓存，请公司主负责人核对。'}
+ $file=Get-Item -LiteralPath $items[0] -Force -ErrorAction Stop
+ if($file.PSIsContainer -or $file.LinkType -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+    (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256 -ErrorAction Stop).Hash -ine $Hash){throw '便携工具原包存在冲突，不覆盖原缓存。请联系公司主负责人。'}
+}
 function Get-ListingFolder {
  $selected=Get-Location
  if($selected.Provider.Name -ne 'FileSystem'){throw '请在 Orca 中打开本机的 电商项目文件夹。'}
@@ -147,18 +168,28 @@ function Get-ListingFolder {
  if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
     throw '这个同名目录里已有其他资料。已保留原件，请让公司主负责人确认项目位置，切勿清空。'
  }
- $stage=''
- if($partial -and !$installed){
-   $item=Get-Item -LiteralPath $marker -Force
-   if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 400){throw '未能核实上次安装记录，资料已保留。'}
-   $state=([IO.File]::ReadAllText($marker)|ConvertFrom-Json)
-   if($state.stage -cnotmatch '^Listing-Setup-[a-f0-9]{12}$' -or $state.sha -cnotmatch '^[a-f0-9]{64}$'){throw '上次安装记录不完整。请联系公司主负责人，勿覆盖资料。'}
-   $stage=[string]$state.stage
+ $stage='';$pending=''
+ foreach($file in @($manifest,$marker)){
+   $exists=if($file -ceq $manifest){$installed}else{$partial}
+   if(!$exists){
+     if([IO.Directory]::GetFileSystemEntries($folder.FullName,[IO.Path]::GetFileName($file)).Length){throw '安装记录类型不符，已保留现场。'}
+     continue
+   }
+   $item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+   if($item.PSIsContainer -or $item.LinkType -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+      $item.Name -cne [IO.Path]::GetFileName($file) -or $item.Length -ge 1200000){throw '未能核实上次安装记录，资料已保留。'}
+   if($file -ceq $marker){
+     if($item.Length -gt 400){throw '安装记录不完整，已保留现场。'}
+     $pending=[Text.UTF8Encoding]::new($false,$true).GetString([IO.File]::ReadAllBytes($marker))
+     if($pending -cnotmatch '\A\{"stage":"(Listing-Setup-[a-f0-9]{12})","sha":"([a-f0-9]{64})"\}\z'){throw '上次安装记录不完整。请联系公司主负责人，勿覆盖资料。'}
+     $stage=$Matches[1];$recordHash=$Matches[2]
+     if($installed -and (Get-FileHash -LiteralPath $manifest -Algorithm SHA256 -ErrorAction Stop).Hash -ine $recordHash){throw '上次安装记录与本机清单不一致，已保留现场。'}
+   }
  }
  $probe=Join-Path $folder.FullName ('.listing-write-'+[guid]::NewGuid().ToString('N')+'.tmp')
  try{$handle=[IO.File]::Open($probe,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);$handle.Dispose();[IO.File]::Delete($probe)}
  catch{throw '没有所选项目的写入权限。请联系公司 IT 检查文件夹权限。'}
- return [pscustomobject]@{Path=$folder.FullName;Installed=$installed;Stage=$stage}
+ return [pscustomobject]@{Path=$folder.FullName;Installed=$installed;Stage=$stage;Pending=$pending}
 }
 function Read-ListingOrca([string[]]$Words) {
  $cli=Join-Path $env:LOCALAPPDATA 'Programs\orca\resources\bin\orca.exe'
@@ -375,8 +406,9 @@ function Enter-ListingBotProject {
       }while($true)
    }
    Confirm-ListingBinding $path $bot $project
-   $item=Get-ListingFolder
-   return [pscustomobject]@{Path=$item.Path;Bot=$bot;Project=$project}
+   $after=Get-ListingFolder
+   if($after.Path -cne $item.Path -or $after.Installed -ne $item.Installed -or $after.Pending -cne $item.Pending){throw '绑定核对期间安装记录已变化，已保留现场。'}
+   return [pscustomobject]@{Path=$item.Path;Bot=$bot;Project=$project;Pending=$item.Pending;Installed=$item.Installed}
  }finally{Pop-Location}
 }
 $listingPreviousEncoding=[Console]::OutputEncoding
@@ -387,7 +419,7 @@ try {
  Push-Location -LiteralPath $boundFolder.Path
  try {
  $selectedListing=Get-ListingFolder
- if($selectedListing.Path -ne $boundFolder.Path){throw '项目已变化，请核对绑定。'}
+ if($selectedListing.Path -ne $boundFolder.Path -or $selectedListing.Pending -cne $boundFolder.Pending -or $selectedListing.Installed -ne $boundFolder.Installed){throw '项目已变化，请核对绑定。'}
  Write-Host '项目已绑定。正在核对 GitHub。'
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
@@ -407,6 +439,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
     # 资产接口有时会转到 GitHub 官方附件存储。调用方仍须比对锁定的压缩包和程序 SHA-256。
     Invoke-WebRequest -UseBasicParsing -Uri ($base+'assets/'+$found[0].id) -Headers @{Accept='application/octet-stream'} -OutFile $File -TimeoutSec 120 -ErrorAction Stop
 }
+ if(!$selectedListing.Installed -or $selectedListing.Pending){Confirm-ListingRecoveryZip $dir $zipHash ([bool]$selectedListing.Pending)}
  $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12))
  $gh=Join-Path $homeGh 'bin/gh.exe'
  if(!(Test-Path -LiteralPath $gh -PathType Leaf) -or (Get-FileHash -LiteralPath $gh).Hash -ne $appHash){
@@ -433,11 +466,72 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
     [IO.Compression.ZipFile]::ExtractToDirectory($zip,$homeGh)
  }
  if((Get-FileHash -LiteralPath $gh).Hash -ne $appHash){throw 'GitHub 工具核验未通过，已停止。'}
+function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query) {
+    # 只包住两项固定 GET。登录与本人操作保持原通道，读取超时不再串联下一轮。
+    $ErrorActionPreference='Stop'
+    $stop=[pscustomobject]@{Stopped=$true;Code=-1;Lines=@()}
+    # 仅允许安装流程的只读请求。登录与接受邀请仍由本人在 GitHub 办理。
+    if($Endpoint -cmatch '\Alist/([1-9][0-9]{2,4})\z'){
+        $size=[int]$Matches[1]
+        if($size -lt 200 -or $size -gt 10000 -or $Query -cne 'map(.nameWithOwner)'){return $stop}
+        $argsText='repo list NDZDY106 --visibility private --limit '+$size+' --json nameWithOwner --jq "map(.nameWithOwner)"'
+    }else{
+        if($Endpoint -cnotmatch '\A(?:user|user/repository_invitations\?per_page=100(?:&page=[1-5])?|repos/[A-Za-z0-9-]{1,39}/[A-Za-z0-9_.-]{1,100}(?:/git/ref/heads/main|/readme\?ref=[a-f0-9]{40})?)\z' -or !$Query -or $Query -match '["\r\n]'){return $stop}
+        $argsText='api --hostname github.com '+$Endpoint+' --jq "'+$Query+'"'
+    }
+    $proc=[Diagnostics.Process]::new()
+    $started=$false
+    try{
+        $info=$proc.StartInfo
+        $info.FileName=$Cli
+        $info.Arguments=$argsText
+        $info.UseShellExecute=$false
+        $info.CreateNoWindow=$true
+        $info.EnvironmentVariables['GH_PROMPT_DISABLED']='1'
+        $info.RedirectStandardInput=$true
+        $info.RedirectStandardOutput=$true
+        $info.RedirectStandardError=$true
+        $info.StandardOutputEncoding=[Text.UTF8Encoding]::new($false,$true)
+        $info.StandardErrorEncoding=[Text.UTF8Encoding]::new($false,$true)
+        $started=$proc.Start()
+        if(!$started){return $stop}
+        $proc.StandardInput.Close()
+        $out=$proc.StandardOutput.ReadToEndAsync()
+        $err=$proc.StandardError.ReadToEndAsync()
+        # 分段等待同一个进程，让父管道取消时及时进入 finally。总时限和请求次数不变。
+        $clock=[Diagnostics.Stopwatch]::StartNew()
+        do{
+            $left=18000-[int]$clock.ElapsedMilliseconds
+            if($left -le 0){return $stop}
+        }until($proc.WaitForExit([Math]::Min(100,$left)))
+        if(![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($out,$err),1000)){return $stop}
+        $text=$out.Result
+        if($proc.ExitCode -ne 0){$text+=' '+$err.Result}
+        return [pscustomobject]@{Stopped=$false;Code=$proc.ExitCode;Lines=@(($text -replace '\r?\n\z','') -split '\r?\n')}
+    }catch{return $stop}
+    finally{
+        if($started){try{if(!$proc.HasExited){$proc.Kill();[void]$proc.WaitForExit(1000)}}catch{}}
+        $proc.Dispose()
+    }
+}
+ function Read-ListingForInstall([string]$Endpoint,[string]$Query) {
+    $read=Read-ListingInstallQuery $gh $Endpoint $Query
+    if($read.Stopped){throw 'GitHub 读取未完成。请保留原目录，恢复后重发原安装指令，无需重复申请。'}
+    if($read.Code -in @(2,130,-1073741510)){throw '已取消本次 GitHub 核对。请保留原目录。'}
+    if($read.Code -and ($read.Lines -join ' ') -match 'HTTP 429\b|rate limit|retry-after'){
+       throw 'GitHub 暂时限制了本次读取。请稍后核实原账号，无需重登或申请。'
+    }
+    if($read.Code -and ($read.Lines -join ' ') -match 'HTTP 403\b'){
+       throw 'GitHub 返回 403，无法确认权限。请核对本人登录和公司授权，无需重复申请。'
+    }
+    return $read
+ }
  function Get-LoginForInstall {
     $ErrorActionPreference='Continue'
     for($attempt=1;$attempt -le 3;$attempt++){
-       $raw=& $gh api --hostname github.com user --jq '[.id,.login] | @tsv' 2>&1
-       $code=$LASTEXITCODE
+       $read=Read-ListingForInstall user '[.id,.login] | @tsv'
+       $raw=$read.Lines
+       $code=$read.Code
        $lines=@($raw | Where-Object {$_ -is [string]})
        if(!$code -and $lines.Count -eq 1 -and $lines[0] -match '^([1-9][0-9]*)\t([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?)$' -and !$lines[0].Contains('--')){
           return ($Matches[1]+'/'+$Matches[2])
@@ -462,8 +556,9 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
     $hits=0
     for($page=1;$page -le 5;$page++){
        $uri='user/repository_invitations?per_page=100&page='+$page
-       $raw=& $gh api --hostname github.com $uri --jq 'arrays | map([.repository.full_name,.repository.private,.invitee.id,.invitee.login,.inviter.login,.permissions,.expired,.id])' 2>&1
-       if($LASTEXITCODE){throw $unknown}
+       $read=Read-ListingForInstall $uri 'arrays | map([.repository.full_name,.repository.private,.invitee.id,.invitee.login,.inviter.login,.permissions,.expired,.id])'
+       if($read.Code){throw $unknown}
+       $raw=$read.Lines
        try{$data=ConvertFrom-Json -InputObject ('{"rows":'+($raw -join ' ')+'}') -ErrorAction Stop}catch{throw $unknown}
        if($data.rows -isnot [array] -or $data.rows.Count -gt 100){throw $unknown}
        foreach($row in $data.rows){
@@ -492,34 +587,41 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  }
  function Confirm-InstallAccess([string]$Source){
     $ErrorActionPreference='Continue'
-    $meta=& $gh api --hostname github.com "repos/$Source" --jq '[.private,.permissions.pull,.permissions.push]' 2>&1
-    if($LASTEXITCODE){
+    $read=Read-ListingForInstall "repos/$Source" '[.private,.permissions.pull,.permissions.push]'
+    $meta=$read.Lines
+    if($read.Code){
        $detail=$meta -join ' '
        if($detail -match 'HTTP 429\b|rate limit'){throw 'GitHub 暂时限流，稍后用原指令复查。'}
        if($detail -match 'HTTP 401\b'){throw '登录已失效。请用本人原账号重新登录。'}
        if($detail -match 'HTTP 403\b|HTTP 404\b'){throw '公司项目访问受限。请核实原账号和读写权限，无需重复申请。'}
        throw 'GitHub 访问状态未核实。请检查网络后重试，无需重复申请。'
     }
-    $flags=($meta -join '') -replace '\s',''
-    if($flags -ceq '[true,true,false]'){throw '当前账号只有读取权限。请公司主负责人核对本项目写权限，无需重复申请。'}
-    if($flags -cne '[true,true,true]'){throw '公司私有仓库及读写权限未核实。已停止。'}
+    $flags=$meta -join [char]10
+    if(!($flags -cmatch '\A[ \t\r\n]*\[[ \t\r\n]*true[ \t\r\n]*,[ \t\r\n]*true[ \t\r\n]*,[ \t\r\n]*(true|false)[ \t\r\n]*\][ \t\r\n]*\z')){
+       throw '公司私有仓库及读写权限未核实。已停止。'
+    }
+    if($Matches[1] -ceq 'false'){throw '当前账号只有读取权限。请公司主负责人核对本项目写权限，无需重复申请。'}
  }
  function Find-InstallSource {
     $limit=200
     do{
-       for($attempt=1;$attempt -le 3;$attempt++){
-          try{
-             $names=@(& $gh repo list NDZDY106 --visibility private --limit $limit --json nameWithOwner --jq '.[].nameWithOwner' 2>$null)
-             if(!$LASTEXITCODE){break}
-          }catch{}
-          if($attempt -eq 3){throw 'GitHub 暂时无法核对访问权。请确认网络后重发原指令，无需重复申请。'}
-          Start-Sleep -Seconds 3
+       $unknown='GitHub 暂时无法核对访问权。请确认网络后重发原指令，无需重复申请。'
+       $read=Read-ListingForInstall ("list/"+$limit) 'map(.nameWithOwner)'
+       if($read.Code){throw $unknown}
+       try{$result=ConvertFrom-Json -InputObject ('{"items":'+($read.Lines -join ' ')+'}') -ErrorAction Stop}catch{throw $unknown}
+       $names=$result.items
+       if($names -isnot [array] -or $names.Count -gt $limit){throw $unknown}
+       $seen=@{}
+       foreach($item in $names){
+          if($item -isnot [string] -or $item -notmatch '\ANDZDY106/[a-zA-Z0-9_.-]{1,100}\z' -or $seen.ContainsKey($item)){throw $unknown}
+          $seen[$item]=$true
        }
        foreach($n in $names){
          if((Get-InstallHash ([Text.Encoding]::UTF8.GetBytes($n.ToLowerInvariant()))) -eq 'd3056be46e2fd05f0aa8d46b300d41ed17cce6f9abee137ae6f6620c406d8ffc'){return $n}
        }
        if($names.Count -lt $limit){return}
-       $limit+=200
+       if($limit -eq 10000){break}
+       $limit=[Math]::Min(10000,2*$limit)
     }while($limit -le 10000)
     throw '可见项目太多，暂时无法确定公司的安装来源。请让公司主负责人核查。'
  }
@@ -579,7 +681,8 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
     while(!$repo -and [DateTime]::UtcNow -lt $until){
        Start-Sleep -Seconds 10
        try{$currentIdentity=Get-LoginForInstall}catch{
-          if(!$interrupted){Write-Host '正在等待 GitHub 恢复。请保留原账号，不用重发申请。'}
+          if($interrupted -or $_.Exception.Message -notlike 'GitHub 身份暂时无法核实。*'){throw}
+          Write-Host '正在等待 GitHub 恢复。请保留原账号，不用重发申请。' 
           $interrupted=$true
           continue
        }
@@ -588,7 +691,8 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
           $repo=Find-InstallSource
           $interrupted=$false
        }catch{
-          if(!$interrupted){Write-Host '正在等 GitHub 恢复连接。已经发过的申请不用重发。'}
+          if($interrupted -or $_.Exception.Message -notlike 'GitHub 暂时无法核对访问权。*'){throw}
+          Write-Host '正在等 GitHub 恢复连接。已经发过的申请不用重发。' 
           $interrupted=$true
        }
     }
@@ -597,18 +701,20 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  }
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-InstallAccess $repo
- $listingPublicTip=& $gh api --hostname github.com "repos/$repo/git/ref/heads/main" --jq .object.sha
- if($LASTEXITCODE -ne 0 -or $listingPublicTip -isnot [string] -or $listingPublicTip -cnotmatch '^[a-f0-9]{40}$'){throw '公司 main 版本尚未核实。'}
- $b64=& $gh api --hostname github.com "repos/$repo/readme?ref=$listingPublicTip" --jq .content
- if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
+ $read=Read-ListingForInstall "repos/$repo/git/ref/heads/main" '.object.sha'
+ if($read.Code -or $read.Lines.Count -ne 1 -or $read.Lines[0] -cnotmatch '^[a-f0-9]{40}$'){throw '公司版本尚未核实，已保留原目录。'}
+ $listingPublicTip=$read.Lines[0]
+ $read=Read-ListingForInstall "repos/$repo/readme?ref=$listingPublicTip" '.content'
+ if($read.Code){throw '公司安装说明暂时无法读取。'}
+ $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '82300bb1285f0821fa4325fb5e48dbd187b327ec897dc4fd6eba51786cd15876'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=36;EntryHash='50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=37;EntryHash='82300bb1285f0821fa4325fb5e48dbd187b327ec897dc4fd6eba51786cd15876'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
