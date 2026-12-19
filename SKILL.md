@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v30
+# 电商项目 · Orca 安装指引 · v31
 
 ## 安装与接续
 
@@ -20,7 +20,8 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 ### 使用官方账号前
 
-- **首次设置**　在本机私密页选择「项目默认线路」，填写公司指定的连接方式、地址和端口并保存。不要把登录资料、线路或截图发到聊天。
+- **首次设置**　在本机私密页选择「项目默认线路」，选择代理类型并填写主机与端口。SSH 另填用户名，使用 Windows 已信任的主机和已配置的密钥。请勿在聊天中发送登录信息、线路或截图。
+- **检查代理**　点「检查代理」核对连接和出口 IP，再点「保存选择」。检查不会切换线路。更改输入后请重新检查。已有配置可直接点「检查已存代理」。
 - **断网或改线**　双击 **电商项目** 原安装文件夹里的 **网络设置**。聊天可用时，也可给电商负责人发「网络设置」。断网可打开入口，恢复联网后点「重新核对」。未核实本人和项目，不修改原设置。
 - **重启和换助手**　本人在原机使用原项目和原机器人，可沿用新版保存或迁移成功的指定线路。旧版升级前换过会话或助手，核实身份和原项目后仍显示「待选择」时，请重选指定线路并逐岗核对。线路不可用时暂停相关任务，保留进度，不自动切回本机。本人更改项目指定线路后，本项目旧的本机例外停用，其他单独指定的线路保留。
 - **持续用本机**　出口可能随地点变化并触发登录验证。只有本人手动选择、勾选风险确认并保存后才生效。首次安装可取消选线，临时联网不会变成以后的默认选择。
@@ -57,6 +58,10 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 - **自动清理**　安装成功后核对本项目的安装缓存。升级完成后保留上一可恢复版本，清理已核实的旧副本。无需手动删除项目文件。
 
 工作问题、纠错和经验先按本项目 AGENTS.md 进行专项分流，早于普通检索和收集。只传脱敏问题类型，不传原信、链接、店名、账号、附件或登录信息。工具缺失、未核实或依据不齐即暂停，不能改走普通收集。遵守返回的强制路径。原文只限专项授权范围，其他人只读获准的签发总结。GitHub 主负责人复核批准前不得签发或分发。通知、分流结果和首页回复均不授权。
+
+### 进度反馈
+
+遇到阻塞时保留原单和回执，继续处理不受影响且已获授权的事项。简述已完成的步骤、谁在处理和恢复条件。仅在有实际执行记录时报告正在运行。
 
 ~~~powershell
 param([string]$FirstStandaloneBotId='')
@@ -567,7 +572,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=30;EntryHash='4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=31;EntryHash='4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
