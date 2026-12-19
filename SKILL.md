@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装 AI自动上架或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# AI自动上架 · Orca 安装指引 · v28
+# AI自动上架 · Orca 安装指引 · v29
 
 ## 安装与接续
 
@@ -19,8 +19,9 @@ description: 仅在员工或公司主负责人明确要求在本机安装 AI自�
 
 ### 使用官方账号前
 
-在 **AI自动上架** 使用助手的官方账号办理业务前，先核对项目线路。首装按提示在本人私密页设置。页面未出现、已取消或安装后要修改，只在电商负责人原主聊天发送「网络设置」。先选「整个项目」。不在聊天发送线路地址、账号或截图。
+在 **AI自动上架** 使用助手的官方账号办理业务前，先核对项目线路。首装按提示在本人私密页设置。已取消或安装后需修改时，在电商负责人原主聊天发送「网络设置」，先选「整个项目」。不在聊天发送线路地址、账号或截图。
 
+- **页面未显示**　仍在主聊天时，点 Orca 左侧「项目」→「AI自动上架」下的工作区，查看已打开的标签页。网络设置请查看本机已有窗口。显示待核时勿重复打开或提交。保留原项目、机器人和主聊天，按本次提示处理。页面显示后，仍需在页面内完成操作并核对保存结果。
 - **本机网络**　出口可能随地点改变，可能触发重新验证。只有本人明确确认风险并勾选后才点「保存选择」。
 - **指定线路**　只按公司提供的资料填写并保存。保存不会切换已打开的主聊天，也无法证明托管会话已连。对应使用项未验证或验证失败，暂停该项并请公司主负责人核对。
 - 切换须由本人手动选择。失败不自动改走本地或其他线路，不改系统或其他项目。已连不代表已登录、已授权或任务成功。
@@ -526,7 +527,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=28;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=29;EntryHash='e42cf9cd67b3eb643eeef898f40b15efb9e1ad894f5efbcf8cfbaa31d0244b59'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
