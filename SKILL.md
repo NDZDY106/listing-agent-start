@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v35
+# 电商项目 · Orca 安装指引 · v36
 
 ## 安装与接续
 
@@ -140,6 +140,9 @@ function Get-ListingFolder {
  $marker=Join-Path $folder.FullName '.listing-incomplete.json'
  $installed=Test-Path -LiteralPath $manifest -PathType Leaf
  $partial=Test-Path -LiteralPath $marker -PathType Leaf
+ if(($installed -or $partial) -and !$listingBotChoice.Repo){
+    throw '已发现清单或中断记录，尚未核实原绑定。已保留现场，不自动登记或换绑。'
+ }
  if(!$installed -and !$partial -and $folder.Name -cne '电商项目'){throw '首次安装请使用「电商项目」。旧目录只供原安装接续，现有资料已保留。'}
  if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
     throw '这个同名目录里已有其他资料。已保留原件，请让公司主负责人确认项目位置，切勿清空。'
@@ -184,8 +187,17 @@ function Get-ListingDisks {
 function Select-ListingPath($Repos) {
  $disks=@(Get-ListingDisks)
  $names=@('电商项目','AI自动上架')
+ if($Repos -isnot [array]){throw '未取得完整的项目清单。'}
+ foreach($row in $Repos){
+    Assert-ListingComplete $row
+    if($row.id -isnot [string] -or !$row.id.Trim() -or
+       ($row.kind -eq 'folder' -and ($row.path -isnot [string] -or !$row.path.Trim()))){throw '项目条目不完整。'}
+ }
  $found=@($Repos|Where-Object {$_.displayName -in $names -or ($_.path -and [IO.Path]::GetFileName(([string]$_.path).TrimEnd('\')) -in $names)})
  if($found.Count -gt 1){throw '已有多个电商项目或旧版项目。请核对原绑定，不要另建。'}
+ $boundKey=$listingBotChoice.Repo
+ if($boundKey -and ($found.Count -ne 1 -or $found[0].id -cne $boundKey -or
+    @($Repos|Where-Object {$_.id -ceq $boundKey}).Count -ne 1)){throw '未能唯一核实原项目登记。'}
  $paths=@()
  if($found.Count -eq 1){
     $f=$found[0];$p=[string]$f.path
@@ -195,6 +207,8 @@ function Select-ListingPath($Repos) {
        !(Test-Path -LiteralPath $p -PathType Container -ErrorAction Stop)){throw '已登记的电商项目位置不可用。请核对原目录，不新建副本。'}
     $paths+=$p
  }
+ # 只在初选时发现其他盘根目录。已有绑定按唯一项目登记和原工作区复核。
+ if(!$boundKey){
  foreach($d in $disks){
    foreach($label in $names){
      $candidate=Join-Path $d.Name $label
@@ -202,6 +216,7 @@ function Select-ListingPath($Repos) {
        if($paths -notcontains $candidate){$paths+=$candidate}
      }
    }
+ }
  }
  if($paths.Count -gt 1){throw '发现多个电商项目或旧版目录。已保留原文件，请核对原项目。'}
  if($paths.Count -eq 1){
@@ -307,7 +322,15 @@ function Get-ListingProject([string]$Path) {
  }
  if((Select-ListingPath $all) -ne $Path){throw '原目录已变化，请核对原项目。'}
  $w=(Read-ListingOrca @('worktree','show','--worktree',('path:'+$Path))).worktree
- if(!$w.id -or $w.isArchived -ne $false -or $w.path -ne $Path -or $w.repoId -cne $hits[0].id){throw '电商项目路径或状态不匹配。请让公司主负责人核对。'}
+ Assert-ListingComplete $w
+ if($w.id -isnot [string] -or !$w.id.Trim() -or $w.hostId -isnot [string] -or !$w.hostId.Trim() -or
+    $w.isArchived -isnot [bool] -or $w.isArchived -or $w.path -isnot [string] -or $w.path -ne $Path -or
+    $w.repoId -isnot [string] -or $w.repoId -cne $hits[0].id -or
+    ($listingBotChoice.Worktree -and ($listingBotChoice.Worktree -cne $w.id -or $listingBotChoice.Machine -cne $w.hostId))){
+    throw '电商项目路径或状态不匹配。请让公司主负责人核对。'
+ }
+ $listingBotChoice.Worktree=$w.id
+ $listingBotChoice.Machine=$w.hostId
  return [string]$w.repoId
 }
 function Confirm-ListingBinding([string]$Path,[string]$Bot,[string]$Project) {
@@ -327,6 +350,7 @@ function Enter-ListingBotProject {
     }
  }
  $path=Select-ListingPath $all
+ if($key -and (Get-ListingProject $path) -cne $key){throw '原工作区未核实。'}
  Push-Location -LiteralPath $path
  try{
    $item=Get-ListingFolder
@@ -334,7 +358,7 @@ function Enter-ListingBotProject {
    if(!@($all|Where-Object {$_.path -eq $path}).Count){
       $null=Read-ListingOrca @('repo','add','--kind','folder','--path',$path)
    }
-   $project=Get-ListingProject $path
+   $project=if($key){$key}else{Get-ListingProject $path}
    if($key -and $key -cne $project){throw '等待期间项目标识已变化。请先核对原绑定。'}
    $currentKey=Get-ListingBinding
    if($currentKey -cne $project){
@@ -584,7 +608,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=35;EntryHash='50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=36;EntryHash='50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
