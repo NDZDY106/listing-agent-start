@@ -3,11 +3,11 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v34
+# 电商项目 · Orca 安装指引 · v35
 
 ## 安装与接续
 
-1. 只在本人 Windows 电脑的「电商负责人」Bot 原主聊天执行。旧名「自动上架 · 总负责人」可接续。先核对机器人、电脑和项目。重名、两名并存、身份或绑定不符时停下，不重建、不换绑。
+1. 只在本人 Windows 电脑的「电商负责人」Bot 原主聊天执行。已有机器人沿用原主聊天，不另建。先核对机器人、电脑和项目。重名、两名并存、身份或绑定不符时停下，不重建、不换绑。
 2. 先由本人确认公司授权专机、指定助手、仅你、关闭分享、完全访问及当前主聊天权限。完全访问允许执行命令和修改项目外的文件。由本人在本机器人首页的「自动化」下暂停巡视（Look around），保留 Bots 启用、原机器人和项目后台运行。不暂停正常任务、同步和提醒。不代改权限、分享或巡视设置。
 3. 先核对本地原 Bot。只对本次新建且创建时未选项目，或能核实尚在首次绑定前的中断安装，在原机器人设置 → 项目等目录加载完整，核对「绑定项目」当前显示「无（独立）」。只读当前值，勿点选「无」。可由原机器人用 Orca 官方计算机控制核对，不可用时请本人核对。只有同时核实首次未绑定和当前显示值才取本机名册内唯一原 Bot 的 ID，执行下方脚本时传 -FirstStandaloneBotId 及该 ID。不要让本人复制编号。已有绑定时省略该参数。无法核对、旧绑定丢失或不符就停，不凭工作区键推断，不重绑。
    用 Windows PowerShell 5.1 按 UTF-8 原样运行下方唯一的代码块，在同一进程分段读取进展。不把长脚本或编码全文拼进启动参数。如执行策略允许用 -File，临时脚本须用带 BOM 的 UTF-8，结束后仅清理本次脚本。不绕过执行策略。复用原项目，勿用机器人自带目录，勿覆盖冲突目录。不要让用户粘贴代码或另发检查指令。
@@ -22,24 +22,26 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **添加代理**
 
-首次安装按提示添加。下载后，双击「电商项目」文件夹里的「网络设置」，直接打开添加页。员工和 GitHub 主负责人各自在本机设置。
+首次安装按提示在电商负责人 Bot 内添加代理。员工和 GitHub 主负责人分别设置本机线路。
 
 - 填主机和端口。默认选 SSH，再填用户名。SSH 密码选填，留空使用现有密钥。
 - 也可选 HTTP、HTTPS 或 SOCKS5。代理账号和密码选填。需要认证时两项一起填，免认证时两项都留空。HTTP 和 SOCKS5 请使用可信网络。不要把登录信息、线路或截图发到聊天。
-- 点一次「添加」，检查通过后自动保存。未设线路时，首条代理作为项目默认线路。已有线路时只加入列表，不切换。失败不保存，保留填写内容，由本人重试。
+- 点一次「添加」，检查通过后自动保存。未设线路时，首条代理作为项目默认线路。已有线路时只加入列表，不切换。失败不保存，按提示核对后由本人重试。
 
 **切换线路**
 
-在原机器人「电商负责人」的主聊天发「网络设置」。已有线路时，先选范围，再选已保存的代理，由本人手动切换。非默认范围可选「跟随项目」。只有已设置的范围可测试原线路，测试不保存、不切换。需要新代理时，打开添加页。
+在原机器人「电商负责人」的主聊天发「网络设置」。已有线路时，先选范围，再选已保存的代理，由本人手动切换。非默认范围可选「跟随项目」。「检查当前代理」只测试当前线路，不保存、不切换。需要新线路时点「添加代理」。
 
-- 默认不使用本机网络。本机出口可能随地点变化并触发登录验证。只有本人手动选择「本机」并勾选风险确认后才能保存。首次安装临时联网仅限本次接入。
-- 断网时仍可打开添加页，联网后点「重新核对」。未核实本人和原项目，不改设置。重启或换助手沿用已保存的线路。升级后仍显示「待选择」，回原主聊天手动选线。线路不可用时保留进度，暂停相关任务，不自动切回本机。
+- 默认不使用本机网络。本机出口可能随地点变化并触发登录验证。只有本人手动选择「本机网络」并勾选风险确认后才能保存。首次安装临时联网仅限本次接入。
+- 仅当聊天无法联网时，双击「电商项目」文件夹里的「网络设置」，联网后点「重新核对」。未核实本人和原项目，不改设置。重启或换助手沿用已保存的线路。升级后仍显示「待选择」，回原主聊天手动选线。线路不可用时保留进度，暂停相关任务，不自动切回本机。
 - 添加或切换后看本次回执。设置只影响本项目启动的 Codex，不改系统或其他项目的网络。Orca 原主聊天和托管助手的出口仍待核实。需要指定出口时，核实前暂停使用这些入口办理业务。
-- 没看到页面，先查看本机已有窗口和 Orca 里原项目的工作区。显示待核时勿重复打开或提交。
+- 网络设置和其他确认页都在电商负责人 Bot 的主聊天旁打开。显示待核时勿重复打开或提交。
 
 ### 登录和授权
 
-安装中如先弹出官方登录窗口或本人确认页，按当步提示办理。业务账号由公司分配。密码、口令、验证码只填官方窗口或本人私密页。员工无需设置审批口令，需补本机配置时在原主聊天说「配置本机服务」。缺权限找公司主负责人，原库未连请公司授权人处理。
+安装中如先弹出官方登录窗口或本人确认页，按当步提示办理。业务账号由公司分配。密码、口令、验证码只填官方窗口或本人私密页。员工无需设置审批口令，需补本机配置时在原主聊天说「配置本机服务」。缺权限找公司主负责人。
+
+安装时，后台自动准备原知识库。首次连接时，由公司授权人按提示在官方窗口登录，只连接已有库。不要新建同名库。连接是否成功、资料是否收齐，分别看回执。
 
 安装、线路、登录、授权和实测分开核对。身份未核实只看业务说明。未实测如实标明，缺项只暂停相应步骤。补齐后可主动说「免费复查首装缺项」，仅查本机和免费目录，不试单。
 
@@ -47,7 +49,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 先核对原 Bot、电脑和项目，绑定不符先停，勿另建或换绑。用同一条安装指令和公司指定的原 GitHub 账号，核实身份与读写权限后跳过员工申请和邀请。若提示申请或重设口令，停下核对原身份和公司记录。
 
-公司授权人按提示在官方窗口连接电商项目原有的知识库（旧库可显示原名），只用原库加密密码解密。未弹窗且提示未连接时，由授权人在本项目打开「连接知识库」。不要新建同名库。主负责人在本人确认页的「审批口令」栏输入**原审核口令**。原库资料收齐后核对回执，本机登录和授权另核。查不到原批次回原经办电脑核对，勿重建或重发。
+换机仍用原知识库。若提示未连接，请公司授权人在本项目打开「连接知识库」。需要解密时，只在官方窗口输入原库加密密码。主负责人在本人确认页的「审批口令」栏输入**原审核口令**。原库资料收齐后核对回执，本机登录和授权另核。查不到原批次回原经办电脑核对，勿重建或重发。
 
 ### 待办与申请
 
@@ -138,6 +140,7 @@ function Get-ListingFolder {
  $marker=Join-Path $folder.FullName '.listing-incomplete.json'
  $installed=Test-Path -LiteralPath $manifest -PathType Leaf
  $partial=Test-Path -LiteralPath $marker -PathType Leaf
+ if(!$installed -and !$partial -and $folder.Name -cne '电商项目'){throw '首次安装请使用「电商项目」。旧目录只供原安装接续，现有资料已保留。'}
  if(!$installed -and !$partial -and @([IO.Directory]::EnumerateFileSystemEntries($folder.FullName) | Select-Object -First 1).Count){
     throw '这个同名目录里已有其他资料。已保留原件，请让公司主负责人确认项目位置，切勿清空。'
  }
@@ -575,13 +578,13 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
  $b64=& $gh api --hostname github.com "repos/$repo/readme?ref=$listingPublicTip" --jq .content
  if($LASTEXITCODE -ne 0){throw '公司安装说明暂时无法读取。'}
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=34;EntryHash='4bfc01f320c20dd3534c0a110855c4c3f83e4f647793cf4b9d3d37ffa86b1417'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=35;EntryHash='50155a2cf5893928d11ceaded639aecd00b1c4adc5571bac6d404298b176f819'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
