@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v37
+# 电商项目 · Orca 安装指引 · v38
 
 ## 安装与接续
 
@@ -645,6 +645,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if(!$listingPublicIdentity){
     Write-Host '请在 GitHub 官网登录。员工用个人账号，公司主负责人用公司指定的账号。密码、验证码只在官方页面输入。'
     $step=Start-Process -FilePath $gh -ArgumentList @('auth','login','--hostname','github.com','--web','--git-protocol','https') -Wait -PassThru
+    if($step.ExitCode -in @(2,130,-1073741510)){throw '已取消本次 GitHub 登录。请保留原目录，无需重复申请。'}
     if($step.ExitCode -ne 0){throw 'GitHub 登录未完成。'}
     $listingPublicIdentity=Get-LoginForInstall
  }
@@ -708,13 +709,13 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($read.Code){throw '公司安装说明暂时无法读取。'}
  $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '82300bb1285f0821fa4325fb5e48dbd187b327ec897dc4fd6eba51786cd15876'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=37;EntryHash='82300bb1285f0821fa4325fb5e48dbd187b327ec897dc4fd6eba51786cd15876'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=38;EntryHash='01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
