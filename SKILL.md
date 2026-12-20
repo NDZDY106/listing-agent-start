@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v44
+# 电商项目 · Orca 安装指引 · v45
 
 ## 安装与接续
 
@@ -22,7 +22,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **添加代理**
 
-首次安装按提示在电商负责人 Bot 内添加代理。员工和 GitHub 主负责人分别设置本机线路。设置时无需等待知识库同步。
+首次安装按提示在电商负责人 Bot 内添加代理。员工和 GitHub 主负责人分别设置本机线路。设置线路和填写岗位表单无需等待知识库同步。型号加载时可继续填写其他岗位，保存公司方案时须核对权限和版本。
 
 日常在 Windows 版 Orca 中，进入原机器人「电商负责人」的主聊天发「网络设置」。已有线路时点「添加代理」增加备选。
 
@@ -717,7 +717,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=44;EntryHash='01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=45;EntryHash='01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
