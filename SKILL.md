@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v45
+# 电商项目 · Orca 安装指引 · v46
 
 ## 安装与接续
 
@@ -22,7 +22,13 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **添加代理**
 
-首次安装按提示在电商负责人 Bot 内添加代理。员工和 GitHub 主负责人分别设置本机线路。设置线路和填写岗位表单无需等待知识库同步。型号加载时可继续填写其他岗位，保存公司方案时须核对权限和版本。
+**员工**　公司主负责人统一指定线路。员工只能查看状态，不能添加或切换。未分配时可继续安装接入，业务需等授权和出口核实。
+
+首次加入私库后，在电商负责人里说「配置本机服务」，点「生成本机设备申请」，只私发给公司负责人。每台新电脑各登记一次。
+
+**公司主负责人**　首次安装按提示在电商负责人 Bot 内添加代理。在公司账号页核对员工和设备，检查接收范围，确认后签发。更换默认代理后，需在公司账号页确认分配。原机和新机分别回报。
+
+设置线路和填写岗位表单无需等待知识库同步。解锁后 15 分钟锁定，短时内可在原页重新登录。
 
 日常在 Windows 版 Orca 中，进入原机器人「电商负责人」的主聊天发「网络设置」。已有线路时点「添加代理」增加备选。
 
@@ -32,10 +38,12 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **切换线路**
 
+以下操作仅限公司主负责人。
+
 已有线路时，先选范围，再选已保存的代理，由本人手动切换。非默认范围可选「跟随项目」。「检查当前代理」只测试当前线路，不保存、不切换。
 
 - 默认不使用本机网络。本机出口可能随地点变化并触发登录验证。只有本人手动选择「本机网络」并勾选风险确认后才能保存。首次安装临时联网仅限本次接入。
-- 仅当聊天无法联网时，双击「电商项目」文件夹里的「网络设置」，联网后点「重新核对」。未核实本人和原项目，不改设置。重启或换助手沿用已保存的线路。升级后仍显示「待选择」，先核对原请求与保存结果，勿重复添加。线路不可用时保留进度，暂停相关任务，不自动切回本机。
+- 仅当聊天无法联网时，双击「电商项目」文件夹里的「网络设置」，联网后点「重新核对」。核实负责人后，填代理并点「设为默认」可恢复线路。原本机例外停用，其他指定代理保留。员工线路须回 Bot 确认分配。未核实本人和原项目，不改设置。重启或换助手沿用已保存的线路。升级后仍显示「待选择」，先核对原请求与保存结果，勿重复添加。线路不可用时保留进度，暂停相关任务，不自动切回本机。
 - 添加或切换后看本次回执。设置只影响本项目启动的 Codex，不改系统或其他项目的网络。Orca 原主聊天和托管助手的出口仍待核实。需要指定出口时，核实前暂停使用这些入口办理业务。
 - 网络设置和其他确认页都在电商负责人 Bot 的主聊天旁打开。显示待核时勿重复打开或提交。
 
@@ -711,13 +719,13 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($read.Code){throw '公司安装说明暂时无法读取。'}
  $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'eb406fc0859185d42dda9853814acf3641a9de58333cacdb4c17d7462bc82d16'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=45;EntryHash='01bdd8f5273b551753da0ed348f2e9b5373f7f3e67a1f5acfea898eeeecb5be8'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=46;EntryHash='eb406fc0859185d42dda9853814acf3641a9de58333cacdb4c17d7462bc82d16'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
