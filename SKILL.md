@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v47
+# 电商项目 · Orca 安装指引 · v48
 
 ## 安装与接续
 
@@ -24,11 +24,11 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **员工**　公司主负责人统一指定线路。员工只能查看状态，不能添加或切换。未分配时可继续安装接入，业务需等授权和出口核实。
 
-首次加入私库后，在电商负责人里说「配置本机服务」，点「生成本机设备申请」，只私发给公司负责人。每台新电脑各登记一次。
+加入私库后，每台新电脑登记一次。已申请请等待确认，无需重发。未申请请在电商负责人的原主聊天说「配置本机服务」，点「生成本机设备申请」，仅私发给公司主负责人。
 
-**公司主负责人**　首次安装按提示在电商负责人 Bot 内添加代理。在公司账号页核对员工和设备，检查接收范围，确认后签发。更换默认代理后，需在公司账号页确认分配。原机和新机分别回报。
+**公司主负责人**　首次安装按提示在电商负责人 Bot 内添加代理。在公司账号页核对员工和设备，检查接收范围，确认后签发。更换默认代理后，在公司账号页确认分配。仅本机可用的地址不能分给其他电脑。原机和新机分别核实接收结果。
 
-设置线路和填写岗位表单无需等待知识库同步。解锁后 15 分钟锁定，短时内可在原页重新登录。
+首次接入须核实身份和公司版本。日常设置线路和填写岗位表单无需等待知识库同步。页面 15 分钟后锁定，短时内可在原页重新登录。
 
 日常在 Windows 版 Orca 中，进入原机器人「电商负责人」的主聊天发「网络设置」。已有线路时点「添加代理」增加备选。
 
@@ -725,7 +725,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=47;EntryHash='eb406fc0859185d42dda9853814acf3641a9de58333cacdb4c17d7462bc82d16'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=48;EntryHash='eb406fc0859185d42dda9853814acf3641a9de58333cacdb4c17d7462bc82d16'})
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
