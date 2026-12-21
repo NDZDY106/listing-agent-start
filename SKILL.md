@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v52
+# 电商项目 · Orca 安装指引 · v53
 
 ## 安装与接续
 
@@ -14,7 +14,7 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 4. 出现「等待绑定」时，仅在 Orca 官方计算机控制可用、目标与位置唯一时读取当前界面。进入「设置 → Bots → 该机器人 → 项目 → 绑定项目」，只在空白时选择刚登记的项目。新机为「电商项目」，旧机按核实的原路径选择。不能操作就立即告诉本人点选路径。绑定不符就停，不操作其他项目或编辑 Orca 内部配置。
 5. 绑定确认后再按本机提示登录 GitHub。员工用个人账号，主负责人用公司指定的原账号。已有登录核对用户名，不符即停。已有读写权限跳过申请和邀请。只读或原权限失效先核对。新员工无项目权限且无邀请时才按提示首次申请，核对第二行用户名，原两行私发公司主负责人。已申请不重发。已有邀请用同一账号从 GitHub 通知或邮件接受，等待复查。
 6. 绑定和邀请分别等待约 15 分钟并自动复查。等待中不重发。明确超时退出后，先完成对应操作，再回原主聊天重发第一次安装指令全文。安装中断先查原回执，版本变化重读最新说明。普通重启接续原单，目录冲突保留现场。
-7. 首次同意临时联网只限本次安装接入，不保存本机授权。重启、恢复和续装不自动换线。提前说明可能弹出的本人登录、确认和添加代理页。等安装回执分别说明本机安装、日常经办和业务待核项。先免费检查，结果不明先查原单，不代签、不试扣、不重复请求或提交。公开说明待核时以本机回执为准。
+7. 由公司在本次安装进程指定 HTTP CONNECT 代理，不接受账号或口令。未提供时暂停联网，不用本机直连或旧安装指令。重启、恢复和续装不自动换线。提前说明可能弹出的本人登录、确认和添加代理页。等安装回执分别说明本机安装、日常经办和业务待核项。先免费检查，结果不明先查原单，不代签、不试扣、不重复请求或提交。公开说明待核时以本机回执为准。
 
 ## 需要我
 
@@ -28,9 +28,9 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 **公司主负责人**　首次安装按提示在电商负责人 Bot 内添加代理。在公司账号页核对员工和设备，检查接收范围，确认后签发。更换默认代理后，在公司账号页确认分配。仅本机可用的地址不能分给其他电脑。原机和新机分别核实接收结果。
 
-首次接入须核实身份和公司版本。日常设置线路和填写岗位表单无需等待知识库同步。页面 15 分钟后锁定，短时内可在原页重新登录。
+首次接入核实身份和公司版本。查看和填写本地设置无需等待知识库同步。
 
-日常在 Windows 版 Orca 中，进入原机器人「电商负责人」，在电商工作台点「网络设置」。已有线路时点「添加代理」增加备选。
+日常在 Windows 版 Orca 中，进入原机器人「电商负责人」，在电商工作台点「设置」→「网络」。已有线路时点「添加代理」增加备选。
 
 - 填主机和端口。默认选 SSH，再填用户名。SSH 密码选填，留空使用现有密钥。
 - 也可选 HTTP、HTTPS 或 SOCKS5。代理账号和密码选填。需要认证时两项一起填，免认证时两项都留空。HTTP 和 SOCKS5 请使用可信网络。不要把登录信息、线路或截图发到聊天。
@@ -42,14 +42,14 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 已有线路时，先选范围，再选已保存的代理，由本人手动切换。非默认范围可选「跟随项目」。「检查当前代理」只测试当前线路，不保存、不切换。
 
-- 默认不使用本机网络。本机出口可能随地点变化并触发登录验证。只有本人手动选择「本机网络」并勾选风险确认后才能保存。首次安装临时联网仅限本次接入。
+- 默认不使用本机网络。安装只用公司指定代理，已有线路的设备在原项目接续。
 - 仅当聊天无法联网时，双击「电商项目」文件夹里的「网络设置」，联网后点「重新核对」。核实负责人后，填代理并点「设为默认」可恢复线路。原本机例外停用，其他指定代理保留。员工线路须回 Bot 确认分配。未核实本人和原项目，不改设置。重启或换助手沿用已保存的线路。升级后仍显示「待选择」，先核对原请求与保存结果，勿重复添加。线路不可用时保留进度，暂停相关任务，不自动切回本机。
-- 添加或切换后看本次回执。设置只影响本项目启动的 Codex，不改系统或其他项目的网络。Orca 原主聊天和托管助手的出口仍待核实。需要指定出口时，核实前暂停使用这些入口办理业务。
-- 网络设置和其他确认页都在电商负责人 Bot 的主聊天旁打开。显示待核时勿重复打开或提交。
+- 添加或切换后看本次回执。项目的外部调用使用公司指定代理，不改系统或其他项目的网络。原主聊天和托管助手的出口仍待核实。无法核实的任务会暂停，不自动切回本机。
+- 在工作台「设置」里切换页面，操作都在同一个页签。显示待核时勿重复打开或提交。
 
 ### 登录和授权
 
-安装中如先弹出官方登录窗口或本人确认页，按当步提示办理。业务账号由公司分配。密码、口令、验证码只填官方窗口或本人私密页。员工无需设置审批口令，需补本机配置时在原主聊天说「配置本机服务」。缺权限找公司主负责人。
+工作台使用公司账号和密码，员工由公司主负责人分配账号。首次安装和访问公司私库仍需要本人的 GitHub 登录和设备授权。验证码只在官方窗口填写，密码只在本人登录页填写。
 
 安装时，后台自动准备原知识库。首次连接时，由公司授权人按提示在官方窗口登录，只连接已有库。不要新建同名库。连接是否成功、资料是否收齐，分别看回执。
 
@@ -57,9 +57,9 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 ### 负责人换电脑
 
-先核对原 Bot、电脑和项目，绑定不符先停，勿另建或换绑。用同一条安装指令和公司指定的原 GitHub 账号，核实身份与读写权限后跳过员工申请和邀请。若提示申请或重设口令，停下核对原身份和公司记录。
+先核对原 Bot、电脑和项目，绑定不符先停，勿另建或换绑。用同一条安装指令和公司指定的原 GitHub 账号，核实身份与读写权限后跳过员工申请和邀请。若提示申请或重设密码，停下核对原身份和公司记录。
 
-换机仍用原知识库。若提示未连接，请公司授权人在本项目打开「连接知识库」。需要解密时，只在官方窗口输入原库加密密码。主负责人在本人确认页的「审批口令」栏输入**原审核口令**。原库资料收齐后核对回执，本机登录和授权另核。查不到原批次回原经办电脑核对，勿重建或重发。
+换机仍用原知识库。若提示未连接，请公司授权人在本项目打开「连接知识库」。需要解密时，只在官方窗口输入原库加密密码。原主负责人沿用原密码。原库资料收齐后核对回执，本机登录和授权另核。查不到原批次回原经办电脑核对，勿重建或重发。
 
 ### 待办与申请
 
@@ -75,9 +75,11 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 安装完成后，双击原项目文件夹里的「启动」，接入就绪后在电商负责人旁打开。也可在电商负责人原主聊天说「打开电商工作台」。以本次显示回执为准，未显示时先核对原请求，勿重复打开。
 
-工作台在原主聊天旁打开，保留原聊天。点「全部功能」，按名称选择要办的事。这里只显示当前账号可用的功能。选好文件后在本机核对，不在聊天里发送路径。点选功能不授权付费、修改店铺或提交商品。
+工作台只用一个页签。用本人公司账号和密码登录。点「全部功能」按名称办理业务，点「设置」在原页切换。岗位、店铺、选品和网络分开管理。表单和预览由电脑处理，外部服务走公司代理。点选功能不授权付费、修改店铺或提交商品。
 
-请在工作台内办理业务，普通岗位使用本项目准备的 Codex 和本人获分配的线路。身份、线路或权限未核实时暂停，不自动换线、换号或借用他人的权限。安装完成不代表已登录或已获业务授权。
+同一台电脑上切换窗口或长时间未操作，工作台仍保持登录。主动退出、Orca 重启或身份改变后重新登录。连接中断时点「重新连接」。提交后没收到结果，先在原单查进度，避免重复扣费。
+
+日常只显示本人有权使用的内容。确认商品和提交各按原单核对。缺少代理或授权，只暂停受影响的步骤。
 
 ### 选品与手动更新
 
@@ -93,10 +95,11 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 遇到阻塞时保留原单和回执，继续处理不受影响且已获授权的事项。简述已完成的步骤、谁在处理和恢复条件。仅在有实际执行记录时报告正在运行。
 
 ~~~powershell
-param([string]$FirstStandaloneBotId='')
+param([string]$FirstStandaloneBotId='',[string]$InstallProxy=$env:LISTING_FIRST_INSTALL_PROXY)
 & {
  $ErrorActionPreference='Stop'
  $ProgressPreference='SilentlyContinue'
+# 已关联的完整签发件优先在原目录本机核对，其他路径仍需指定代理。
 $listingModules=[Environment]::GetEnvironmentVariable('PSModulePath','Process')
 try{
  $listingWinModules=[IO.Path]::Combine([Environment]::SystemDirectory,'WindowsPowerShell','v1.0','Modules')
@@ -398,6 +401,7 @@ function Enter-ListingBotProject {
        throw '原机器人绑定的电商项目未能唯一核实。请核对原绑定，不新建项目。'
     }
  }
+ if(!$key){if(!$InstallProxy -or $env:LISTING_OFFLINE_SETUP -eq '1'){throw '缺少本次指定安装代理，已暂停。请使用公司提供的安装通道。'}}
  $path=Select-ListingPath $all
  if($key -and (Get-ListingProject $path) -cne $key){throw '原工作区未核实。'}
  Push-Location -LiteralPath $path
@@ -438,25 +442,145 @@ try {
  try {
  $selectedListing=Get-ListingFolder
  if($selectedListing.Path -ne $boundFolder.Path -or $selectedListing.Pending -cne $boundFolder.Pending -or $selectedListing.Installed -ne $boundFolder.Installed){throw '项目已变化，请核对绑定。'}
+ if($selectedListing.Installed -and !$selectedListing.Pending){
+    # 只允许本版公开入口绑定的原说明。旧版、链接、缺件一律不执行，也不自动重装或查新。
+    Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
+    $entry=Join-Path $selectedListing.Path '中文入口.md'
+    $item=Get-Item -LiteralPath $entry -Force -ErrorAction Stop
+    if($item.PSIsContainer -or $item.LinkType -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+       $item.Length -lt 1 -or $item.Length -gt 1200000){throw '原接入说明待核，已保留原目录。'}
+    $raw=[IO.File]::ReadAllBytes($entry)
+    $digest=[Security.Cryptography.SHA256]::Create()
+    try{$sha=[BitConverter]::ToString($digest.ComputeHash($raw)).Replace('-','').ToLowerInvariant()}
+    finally{$digest.Dispose()}
+    if($sha -cne '1c43c94b4c7a9873538a6037cab9d0bd33bf93bcb4565f437095de663df609a3'){throw '当前说明与已有签发版不同，请从原项目接续，不使用旧版分发指令。'}
+    $text=[Text.UTF8Encoding]::new($false,$true).GetString($raw)
+    $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
+    if($blocks.Count -ne 1){throw '原接入说明不完整。'}
+    Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=53;EntryHash=$sha;LocalResume=$true}
+    & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
+    return
+ }
+ if(!$InstallProxy -or $env:LISTING_OFFLINE_SETUP -eq '1'){throw '缺少本次指定安装代理，已暂停。请使用公司提供的安装通道。'}
  Write-Host '项目已绑定。正在核对 GitHub。'
  $dir=Join-Path $env:LOCALAPPDATA 'ListingFirstAccess'
  $zipHash='c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135'
  $appHash='76f889ffbbae5ea459b92e11208bcf1d88a60f915655b5c39100e4033d900cf3'
-function Save-ListingGitHubAsset([string]$Url,[string]$File) {
-    # 未登录也能取公开发行附件。固定仓库与版本，不读取令牌或跟随元数据中的任意地址。
-    if($Url -cnotmatch '^https://github\.com/(cli/cli|git-for-windows/git)/releases/download/([a-zA-Z0-9.-]+)/([a-zA-Z0-9_.-]+\.zip)$'){
-        throw '安装工具的官方来源不符。'
+function Get-ListingFirstProxy {
+    $binding = Join-Path $selectedListing.Path '运行'
+    $origin = $InstallProxy
+    if(!$origin){throw '缺少本次指定安装代理，已在连接 GitHub 前暂停。请使用公司提供的安装通道。'}
+    if($env:LISTING_OFFLINE_SETUP -eq '1'){throw '当前只核对本地安装包。'}
+    if($env:LISTING_FIRST_INSTALL_ROOT -and $env:LISTING_FIRST_INSTALL_ROOT -cne $binding){throw '本次代理与安装目录不符。'}
+    if(
+        $origin -cnotmatch '\Ahttp://(127\.0\.0\.1|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}|(?:[0-9]{1,3}\.){3}[0-9]{1,3}):([1-9][0-9]{0,4})\z' -or
+        [int]$Matches[2] -gt 65535) { throw '本次安装代理或目录不符。' }
+    $name=$Matches[1]
+    if ($name.Length -gt 253 -or ([uri]$origin).Host -cne $name -or $name -eq '0.0.0.0') { throw '安装代理地址无效。' }
+    if ($name -cmatch '^[0-9.]+$') {
+        $ip=[Net.IPAddress]::Parse($name)
+        $first=$ip.GetAddressBytes()[0]
+        if($ip.ToString() -cne $name -or ($first -ge 224 -and $first -le 239)){throw '安装代理地址无效。'}
     }
-    $base='https://api.github.com/repos/'+$Matches[1]+'/releases/'
-    $tag=$Matches[2];$name=$Matches[3]
-    $release=Invoke-RestMethod -UseBasicParsing -Uri ($base+'tags/'+$tag) -Headers @{Accept='application/vnd.github+json'} -TimeoutSec 20 -MaximumRedirection 0 -ErrorAction Stop
-    $found=@($release.assets|Where-Object {$_.name -ceq $name})
-    if($release.tag_name -cne $tag -or $found.Count -ne 1 -or [string]$found[0].id -cnotmatch '^[1-9][0-9]{0,17}$' -or $found[0].state -cne 'uploaded'){
-        throw '未能唯一核对指定版本的官方附件。'
+    if(Test-Path -LiteralPath $binding -ErrorAction Stop){
+        if((Get-Item -LiteralPath $binding -Force -ErrorAction Stop).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '项目目录异常。'}
     }
-    # 资产接口有时会转到 GitHub 官方附件存储。调用方仍须比对锁定的压缩包和程序 SHA-256。
-    Invoke-WebRequest -UseBasicParsing -Uri ($base+'assets/'+$found[0].id) -Headers @{Accept='application/octet-stream'} -OutFile $File -TimeoutSec 120 -ErrorAction Stop
+    foreach($relative in 'sync','sync\_local','sync\local_private','sync\_local\project-routes','sync\local_private\employee-network.bin'){
+        $item=Join-Path $binding $relative
+        if(Test-Path -LiteralPath $item -ErrorAction Stop){
+            if((Get-Item -LiteralPath $item -Force -ErrorAction Stop).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '项目线路目录异常。'}
+            if($relative -in @('sync\_local\project-routes','sync\local_private\employee-network.bin')){throw '已有项目线路，请在原项目中接续，不使用临时代理。'}
+        }
+    }
+    if(Test-Path -LiteralPath (Join-Path $binding 'sync\local_private\connection.json') -ErrorAction Stop){
+        throw '已绑定原项目，请回原项目接续。首次安装不发起程序更新。'
+    }
+    return $origin
 }
+function Save-ListingFirstAsset([uri]$Url,[string]$Stage,[string]$Origin) {
+    # 此路径只下载本页锁定的便携工具。每一跳均明确使用同一个代理，禁系统代理与凭据。
+    Add-Type -AssemblyName System.Net.Http
+    $assets=@('objects.githubusercontent.com','release-assets.githubusercontent.com','github-releases.githubusercontent.com')
+    if($Url.Host -cnotin @('nodejs.org','github.com')){throw '下载目标未核准。'}
+    $current=$Url
+    for($hop=0;$hop -lt 5;$hop++){
+        if((Get-ListingFirstProxy) -cne $Origin -or !$current.IsAbsoluteUri -or $current.Scheme -cne 'https' -or
+            $current.Port -ne 443 -or $current.UserInfo -or $current.Fragment -or
+            $current.OriginalString -match '[\x00-\x20\x7f\\]' -or !$current.AbsolutePath.StartsWith('/') -or
+            $current.AbsolutePath.StartsWith('//') -or ($hop -and ($Url.Host -cne 'github.com' -or $current.Host -cnotin $assets))){
+            throw '安装线路或下载目标待核。'
+        }
+        $proxy=[Net.WebProxy]::new([uri]$Origin,$false)
+        $proxy.UseDefaultCredentials=$false
+        if($proxy.IsBypassed($current) -or $proxy.GetProxy($current) -ne [uri]$Origin){throw '未采用指定安装代理。'}
+        $handler=[Net.Http.HttpClientHandler]::new()
+        $handler.UseProxy=$true
+        $handler.Proxy=$proxy
+        $handler.UseDefaultCredentials=$false
+        $handler.UseCookies=$false
+        $handler.AllowAutoRedirect=$false
+        $client=[Net.Http.HttpClient]::new($handler)
+        try{
+            $client.Timeout=[TimeSpan]::FromSeconds(180)
+            $response=$client.GetAsync($current,[Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+            try{
+                if([int]$response.StatusCode -in 301,302,303,307,308){
+                    $next=$response.Headers.Location
+                    if(!$next -or !$next.IsAbsoluteUri){throw '安装附件地址无效。'}
+                    $current=$next
+                    continue
+                }
+                $size=$response.Content.Headers.ContentLength
+                if([int]$response.StatusCode -ne 200 -or ($null -ne $size -and ($size -le 0 -or $size -gt 536870912))){
+                    throw '安装包响应异常。'
+                }
+                $stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+                $timer=[Threading.CancellationTokenSource]::new(180000)
+                try{
+                    $out=[IO.File]::Open($Stage,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                    try{
+                        $buffer=[byte[]]::new(65536)
+                        while(($count=$stream.ReadAsync($buffer,0,$buffer.Length,$timer.Token).GetAwaiter().GetResult()) -gt 0){
+                            if($out.Length+$count -gt 536870912){throw '安装包过大。'}
+                            $out.Write($buffer,0,$count)
+                        }
+                        if(!$out.Length -or ($null -ne $size -and $out.Length -ne $size)){throw '安装包不完整。'}
+                    }finally{$out.Dispose()}
+                }finally{$timer.Dispose();$stream.Dispose()}
+                if((Get-ListingFirstProxy) -cne $Origin){throw '安装代理有变化。'}
+                return
+            }finally{$response.Dispose()}
+        }finally{$client.Dispose()}
+    }
+    throw '安装包跳转过多。'
+}
+function Set-ListingFirstGitHub($Info){
+    $origin=Get-ListingFirstProxy
+    if(!$origin -or $origin -cne $listingFirstOrigin){throw '本次安装代理发生变化。'}
+    $options=$Info.EnvironmentVariables
+    foreach($key in @($options.Keys)){
+        if($key -match '_PROXY$|^(GH_HOST|GH_DEBUG|GH_TOKEN|GITHUB_TOKEN|GH_ENTERPRISE_TOKEN|GITHUB_ENTERPRISE_TOKEN|GIT_SSL_NO_VERIFY)$'){$options.Remove($key)}
+    }
+    foreach($key in 'HTTP_PROXY','HTTPS_PROXY','ALL_PROXY'){$options[$key]=$origin}
+    $options['NO_PROXY']=''
+    $options['GH_NO_UPDATE_NOTIFIER']='1'
+    $options['GH_NO_EXTENSION_UPDATE_NOTIFIER']='1'
+}
+function Save-ListingFirstArchive([uri]$Url,[string]$File,[string]$Digest){
+    if(Test-Path -LiteralPath $File){
+        if((Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -ne $Digest){throw '原安装包校验失败，已保留现场。'}
+        return
+    }
+    $stage=$File+'.'+[Guid]::NewGuid().ToString('N')+'.partial'
+    try{
+        Save-ListingFirstAsset $Url $stage $listingFirstOrigin
+        if((Get-FileHash -LiteralPath $stage -Algorithm SHA256).Hash -ne $Digest){throw '安装包摘要不符。'}
+        [IO.File]::Move($stage,$File)
+    }catch{throw '指定代理或锁定安装包未核实，已暂停安装。'}
+    finally{if([IO.File]::Exists($stage)){[IO.File]::Delete($stage)}}
+}
+$listingFirstOrigin=Get-ListingFirstProxy
  if(!$selectedListing.Installed -or $selectedListing.Pending){Confirm-ListingRecoveryZip $dir $zipHash ([bool]$selectedListing.Pending)}
  $homeGh=Join-Path $dir ('gh-'+$zipHash.Substring(0,12))
  $gh=Join-Path $homeGh 'bin/gh.exe'
@@ -465,14 +589,7 @@ function Save-ListingGitHubAsset([string]$Url,[string]$File) {
     $null=[IO.Directory]::CreateDirectory($dir)
     $zip=Join-Path $dir ($zipHash+'.zip')
     if(!(Test-Path -LiteralPath $zip) -or (Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){
-       for($try=1;$try -le 3;$try++){
-         try{
-            if($try -eq 2){Save-ListingGitHubAsset 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' $zip}
-            else{Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' -OutFile $zip -TimeoutSec $(if($try -eq 1){25}else{160})}
-            if((Get-FileHash -LiteralPath $zip).Hash -eq $zipHash){break}
-         }catch{if($try -eq 3){throw 'GitHub 工具下载中断。请检查网络后重发原指令。'}}
-         Start-Sleep -Seconds 2
-       }
+       Save-ListingFirstArchive 'https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip' $zip $zipHash
     }
     if((Get-FileHash -LiteralPath $zip).Hash -ne $zipHash){throw 'GitHub 工具下载不完整。请检查网络后在原主聊天重发安装指令。'}
     if(Test-Path -LiteralPath $homeGh){
@@ -506,6 +623,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
         $info.UseShellExecute=$false
         $info.CreateNoWindow=$true
         $info.EnvironmentVariables['GH_PROMPT_DISABLED']='1'
+        Set-ListingFirstGitHub $info
         $info.RedirectStandardInput=$true
         $info.RedirectStandardOutput=$true
         $info.RedirectStandardError=$true
@@ -661,11 +779,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  $listingPublicIdentity=Get-LoginForInstall
  if($listingPublicIdentity){Confirm-ListingSignedInAccount $listingPublicIdentity}
  if(!$listingPublicIdentity){
-    Write-Host '请在 GitHub 官网登录。员工用个人账号，公司主负责人用公司指定的账号。密码、验证码只在官方页面输入。'
-    $step=Start-Process -FilePath $gh -ArgumentList @('auth','login','--hostname','github.com','--web','--git-protocol','https') -Wait -PassThru
-    if($step.ExitCode -in @(2,130,-1073741510)){throw '已取消本次 GitHub 登录。请保留原目录，无需重复申请。'}
-    if($step.ExitCode -ne 0){throw 'GitHub 登录未完成。'}
-    $listingPublicIdentity=Get-LoginForInstall
+    throw '请先在公司指定线路完成本人 GitHub 官方登录，再接续本次安装。'
  }
  if(!$listingPublicIdentity){throw 'GitHub 身份未确认。'}
  $login=$listingPublicIdentity.Split('/')[1]
@@ -694,7 +808,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
        Write-Host '已有本项目邀请，请用申请账号接受，不要重复申请。'
     }
     Write-Host '收到邀请后，请用申请账号在 GitHub 通知或邀请邮件里点 Accept invitation（接受邀请）。程序自动复查约 15 分钟。'
-    try{Start-Process -FilePath 'https://github.com/notifications'}catch{Write-Host '通知入口 https://github.com/notifications'}
+    Write-Host '请在公司指定线路上查看本人 GitHub 通知。'
     $until=[DateTime]::UtcNow.AddMinutes(15)
     $interrupted=$false
     while(!$repo -and [DateTime]::UtcNow -lt $until){
@@ -727,13 +841,13 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($read.Code){throw '公司安装说明暂时无法读取。'}
  $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne 'f072e3461fa04e0589b3ee315533e5eeb67d428c4474b2b3dba918d08935032a'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne '1c43c94b4c7a9873538a6037cab9d0bd33bf93bcb4565f437095de663df609a3'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=52;EntryHash='f072e3461fa04e0589b3ee315533e5eeb67d428c4474b2b3dba918d08935032a'})
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=53;EntryHash='1c43c94b4c7a9873538a6037cab9d0bd33bf93bcb4565f437095de663df609a3'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
