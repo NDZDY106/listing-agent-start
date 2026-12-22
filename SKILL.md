@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v64
+# 电商项目 · Orca 安装指引 · v65
 
 ## 安装与接续
 
@@ -457,12 +457,12 @@ try {
     $digest=[Security.Cryptography.SHA256]::Create()
     try{$sha=[BitConverter]::ToString($digest.ComputeHash($raw)).Replace('-','').ToLowerInvariant()}
     finally{$digest.Dispose()}
-    if($sha -cne '1e4ba551c6cc64351844620c18eef2d9ffe078028d0f2dbaa38b779a92040fcd'){throw '当前说明与已有签发版不同，请从原项目接续，不使用旧版分发指令。'}
+    if($sha -cne 'e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'){throw '当前说明与已有签发版不同，请从原项目接续，不使用旧版分发指令。'}
     $text=[Text.UTF8Encoding]::new($false,$true).GetString($raw)
     $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
     if($blocks.Count -ne 1){throw '原接入说明不完整。'}
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
-    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=64;EntryHash=$sha;LocalResume=$true}
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=65;EntryHash=$sha;LocalResume=$true}
     & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
     return
  }
@@ -845,13 +845,13 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($read.Code){throw '公司安装说明暂时无法读取。'}
  $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne '1e4ba551c6cc64351844620c18eef2d9ffe078028d0f2dbaa38b779a92040fcd'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=64;EntryHash='1e4ba551c6cc64351844620c18eef2d9ffe078028d0f2dbaa38b779a92040fcd'}) -InstallProxy $listingFirstOrigin
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=65;EntryHash='e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
