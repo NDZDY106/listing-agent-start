@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v61
+# 电商项目 · Orca 安装指引 · v62
 
 ## 安装与接续
 
@@ -87,6 +87,8 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 - **登录后续办**　页面要求登录时只暂停此款，本人去对应平台官方页面登录，不发账号或会话凭据。回工作台，在原单核对同一平台、同一站点、同一卖家、同一款和规格。仅按提示重贴原链接。登录不能补足授权或额度。各平台字段、计价和规格分开核对，缺项说明原因，不跳过、不代填。
 - **程序更新**　公司验证并发布新版后，在线电脑自动接收。执行中的步骤会先收尾，更新完成后回到原单查进度。离线电脑重连后补齐。有未核对的扣费或提交时，先查原回执。旧版电脑首次接入自动更新时，可点「全部功能」→「程序更新」→「检查并更新」。若提示「需要完整启动」，请从原目录接续，勿重装。
 - **公司配置**　员工登录自己的公司账号。登记设备自动接收获准的配置。密码变更后用新密码登录。工作记忆经公司确认后单独同步。个人登录、验证码和云账号主密钥不分发。
+- **公司资料**　用本人公司账号查看获准资料。工作台自动检查更新，不用手动同步。未完成的任务和未核实的资料会保留。个人登录、验证码和云服务管理权限不分发。
+- **自动清理**　程序只清理能确认归属的旧副本和缓存，保留上一份可恢复的版本。清理记录保留 30 天。原件和正在使用的文件会保留。
 - **工具动态**　项目内兼容的工具补丁独立检查。新功能建议由公司主负责人决定，验证完成再发布。
 - **自动清理**　安装成功后核对本项目的安装缓存。升级完成后保留上一可恢复版本，清理已核实的旧副本。无需手动删除项目文件。
 
@@ -460,7 +462,7 @@ try {
     $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
     if($blocks.Count -ne 1){throw '原接入说明不完整。'}
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
-    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=61;EntryHash=$sha;LocalResume=$true}
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=62;EntryHash=$sha;LocalResume=$true}
     & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
     return
  }
@@ -849,7 +851,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=61;EntryHash='1e4ba551c6cc64351844620c18eef2d9ffe078028d0f2dbaa38b779a92040fcd'}) -InstallProxy $listingFirstOrigin
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=62;EntryHash='1e4ba551c6cc64351844620c18eef2d9ffe078028d0f2dbaa38b779a92040fcd'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
