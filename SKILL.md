@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v67
+# 电商项目 · Orca 安装指引 · v68
 
 ## 安装与接续
 
@@ -462,7 +462,7 @@ try {
     $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
     if($blocks.Count -ne 1){throw '原接入说明不完整。'}
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
-    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=67;EntryHash=$sha;LocalResume=$true}
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=68;EntryHash=$sha;LocalResume=$true}
     & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
     return
  }
@@ -851,7 +851,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=67;EntryHash='e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'}) -InstallProxy $listingFirstOrigin
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=68;EntryHash='e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
