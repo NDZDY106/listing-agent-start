@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v59
+# 电商项目 · Orca 安装指引 · v60
 
 ## 安装与接续
 
@@ -81,11 +81,13 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 日常只显示本人有权使用的内容。确认商品和提交各按原单核对。缺少代理或授权，只暂停受影响的步骤。
 
-### 选品与手动更新
+### 选品与自动更新
 
 - **选品**　点「选品」，选择「自动选品」或「手动提交商品链接」。自动再问数量和要求。手动只贴一条单件商品的公开 HTTPS 详情长链接，无需安装插件。勿发短链、后台地址或含私密参数的链接。未知链接不自动打开。能识别链接不代表支持查新，不保证所有平台都可读取。缺依据时核对原站同款资料。
 - **登录后续办**　页面要求登录时只暂停此款，本人去对应平台官方页面登录，不发账号或会话凭据。回工作台，在原单核对同一平台、同一站点、同一卖家、同一款和规格。仅按提示重贴原链接。登录不能补足授权或额度。各平台字段、计价和规格分开核对，缺项说明原因，不跳过、不代填。
-- **程序更新**　员工和主负责人在电商工作台点「全部功能」→「程序更新」→「检查并更新」。只打开菜单不会更新。未列出时先核对权限和本机版本。若提示「需要完整启动」，留在原聊天确认，由电商负责人核对接收状态和在途任务，空闲后从原目录接续。不要重装。已登记的请求五分钟内有效。中断或超时先查原单，重连后核对实际版本。
+- **程序更新**　公司验证并发布新版后，在线电脑自动接收。执行中的步骤会先收尾，更新完成后回到原单查进度。离线电脑重连后补齐。有未核对的扣费或提交时，先查原回执。旧版电脑首次接入自动更新时，可点「全部功能」→「程序更新」→「检查并更新」。若提示「需要完整启动」，请从原目录接续，勿重装。
+- **公司配置**　员工登录自己的公司账号。登记设备自动接收获准的配置。密码变更后用新密码登录。工作记忆经公司确认后单独同步。个人登录、验证码和云账号主密钥不分发。
+- **工具动态**　项目内兼容的工具补丁独立检查。新功能建议由公司主负责人决定，验证完成再发布。
 - **自动清理**　安装成功后核对本项目的安装缓存。升级完成后保留上一可恢复版本，清理已核实的旧副本。无需手动删除项目文件。
 
 工作问题、纠错和经验先按本项目 AGENTS.md 进行专项分流，早于普通检索和收集。只传脱敏问题类型，不传原信、链接、店名、账号、附件或登录信息。工具缺失、未核实或依据不齐即暂停，不能改走普通收集。遵守返回的强制路径。原文只限专项授权范围，其他人只读获准的签发总结。GitHub 主负责人复核批准前不得签发或分发。通知、分流结果和首页回复均不授权。
@@ -458,7 +460,7 @@ try {
     $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
     if($blocks.Count -ne 1){throw '原接入说明不完整。'}
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
-    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=59;EntryHash=$sha;LocalResume=$true}
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=60;EntryHash=$sha;LocalResume=$true}
     & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
     return
  }
@@ -847,7 +849,7 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=59;EntryHash='1c43c94b4c7a9873538a6037cab9d0bd33bf93bcb4565f437095de663df609a3'}) -InstallProxy $listingFirstOrigin
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=60;EntryHash='1c43c94b4c7a9873538a6037cab9d0bd33bf93bcb4565f437095de663df609a3'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
