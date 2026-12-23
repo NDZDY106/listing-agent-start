@@ -3,7 +3,7 @@ name: listing-agent-start
 description: 仅在员工或公司主负责人明确要求在本机安装电商项目或接续中断的安装时使用。本人登录和审批，不代签、充值或提交商品。
 ---
 
-# 电商项目 · Orca 安装指引 · v69
+# 电商项目 · Orca 安装指引 · v70
 
 ## 安装与接续
 
@@ -73,7 +73,9 @@ description: 仅在员工或公司主负责人明确要求在本机安装电商�
 
 ### 打开电商工作台
 
-安装完成后，双击原项目文件夹里的「启动」，接入就绪后在电商负责人旁打开。也可在电商负责人原主聊天说「打开电商工作台」。以本次显示回执为准，未显示时先核对原请求，勿重复打开。
+在「电商负责人」的主聊天说「打开工作台」。服务没开会自动启动，已经开着就回到原页。Orca 重启后，项目同步会尝试接回原页，原页已关时再说同一句。只恢复页面，不重发任务。
+
+负责人和员工安装时都会检查 Windows 助手组件。已安装的官方启动器缺件时，通过指定线路自动补齐同一版本，不改账号。
 
 工作台只用一个页签。用本人公司账号和密码登录。点「全部功能」按名称办理业务，点「设置」在原页切换。岗位、店铺、选品和网络分开管理。表单和预览由电脑处理，外部服务走公司代理。点选功能不授权付费、修改店铺或提交商品。
 
@@ -457,12 +459,12 @@ try {
     $digest=[Security.Cryptography.SHA256]::Create()
     try{$sha=[BitConverter]::ToString($digest.ComputeHash($raw)).Replace('-','').ToLowerInvariant()}
     finally{$digest.Dispose()}
-    if($sha -cne 'e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'){throw '当前说明与已有签发版不同，请从原项目接续，不使用旧版分发指令。'}
+    if($sha -cne 'e777ab11957b5111a90afd75ab8c5f6540e76122647828b40001ea871758920a'){throw '当前说明与已有签发版不同，请从原项目接续，不使用旧版分发指令。'}
     $text=[Text.UTF8Encoding]::new($false,$true).GetString($raw)
     $blocks=[regex]::Matches($text,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
     if($blocks.Count -ne 1){throw '原接入说明不完整。'}
     Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
-    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=69;EntryHash=$sha;LocalResume=$true}
+    $resume=[pscustomobject]@{Folder=$boundFolder;Sequence=70;EntryHash=$sha;LocalResume=$true}
     & ([scriptblock]::Create($blocks[0].Groups[1].Value)) $resume -InstallProxy $InstallProxy
     return
  }
@@ -845,13 +847,13 @@ function Read-ListingInstallQuery([string]$Cli,[string]$Endpoint,[string]$Query)
  if($read.Code){throw '公司安装说明暂时无法读取。'}
  $b64=$read.Lines
  $bytes=[Convert]::FromBase64String(($b64 -join ''))
- if((Get-InstallHash $bytes) -ne 'e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
+ if((Get-InstallHash $bytes) -ne 'e777ab11957b5111a90afd75ab8c5f6540e76122647828b40001ea871758920a'){throw '公司版本有变化，请从 GitHub 重新读取最新安装说明再继续。'}
  $instructions=[Text.Encoding]::UTF8.GetString($bytes)
  $match=[regex]::Matches($instructions,'(?ms)^~~~powershell\r?\n(.+?)\r?\n~~~\s*$')
  if($match.Count -ne 1){throw '公司安装指令不完整，请联系公司主负责人。'}
  Confirm-InstallIdentity $listingPublicIdentity
  Confirm-ListingBinding $selectedListing.Path $boundFolder.Bot $boundFolder.Project
- & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=69;EntryHash='e58f31beefddee5e5dcdfd0019773eb50c4803bbc812cd53e505b514d4acfe27'}) -InstallProxy $listingFirstOrigin
+ & ([scriptblock]::Create($match[0].Groups[1].Value)) ([pscustomobject]@{Identity=$listingPublicIdentity;Folder=$boundFolder;Commit=$listingPublicTip;Sequence=70;EntryHash='e777ab11957b5111a90afd75ab8c5f6540e76122647828b40001ea871758920a'}) -InstallProxy $listingFirstOrigin
  }finally{Pop-Location}
 }finally{[Console]::OutputEncoding=$listingPreviousEncoding}
 }finally{[Environment]::SetEnvironmentVariable('PSModulePath',$listingModules,'Process')}
